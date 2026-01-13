@@ -2922,22 +2922,22 @@
                 <p class="slide-subtitle">Automates release communications via GitHub, Asana & Slack</p>
 
                 <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 900px;">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="release-github-actions">
                         <div class="achievement-icon">🔧</div>
                         <h3>GitHub Action Improvements</h3>
                         <p>Group PRs by label/area/author • Include PR links + summaries • Fix ordering & duplicates</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="release-summarization">
                         <div class="achievement-icon">📝</div>
                         <h3>Release Summarization</h3>
                         <p><code>/qa release summarize &lt;PR&gt;</code><br>Overview • Notable changes • Known risks • Callouts needed</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="release-asana">
                         <div class="achievement-icon">📋</div>
                         <h3>Asana Notifications</h3>
                         <p>Triggers on "Ready to deploy" & "Completed" • Posts to #dev-release-mgmt • Detects introducing PR</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="release-digest">
                         <div class="achievement-icon">📊</div>
                         <h3>Automation Digest</h3>
                         <p><code>/qa release post-results</code><br>Suite name • Pass rate • Failures • Key failing areas</p>
@@ -2954,32 +2954,32 @@
                 <p class="slide-subtitle">Automated PR review for Playwright tests with deterministic, rule-based findings</p>
 
                 <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-playwright-patterns">
                         <div class="achievement-icon">🎭</div>
                         <h3>Playwright Patterns</h3>
                         <p>Test isolation • Fixtures usage • Auto-waiting vs manual • Flake prevention</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-selector-strategy">
                         <div class="achievement-icon">🎯</div>
                         <h3>Selector Strategy</h3>
                         <p>Prefer <code>getByRole</code>, <code>getByTestId</code> • Flag brittle CSS/XPath</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-typescript">
                         <div class="achievement-icon">📘</div>
                         <h3>TypeScript & ESLint</h3>
                         <p>Typing • Async patterns • No unsafe <code>any</code> • Promise handling</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-naming">
                         <div class="achievement-icon">📁</div>
                         <h3>Naming Conventions</h3>
                         <p>Tests: <code>feature.spec.ts</code><br>Pages: <code>Feature.page.ts</code></p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-github-action">
                         <div class="achievement-icon">⚙️</div>
                         <h3>GitHub Action</h3>
                         <p>Auto-triggers on <code>playwright/**</code> changes • Adds review on PR open</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="review-deliverables">
                         <div class="achievement-icon">📄</div>
                         <h3>Deliverables</h3>
                         <p><code>AGENT_RULES.md</code><br><code>CONVENTIONS.md</code></p>
@@ -2996,32 +2996,32 @@
                 <p class="slide-subtitle">Cypress → Playwright conversion with fidelity and verification</p>
 
                 <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-fidelity">
                         <div class="achievement-icon">✅</div>
                         <h3>Fidelity First</h3>
                         <p>Same assertions & flows • Same coverage • Predictable test name mapping</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-no-cheating">
                         <div class="achievement-icon">🚫</div>
                         <h3>No Cheating</h3>
                         <p>Won't remove assertions • Won't reduce scope • Won't add arbitrary waits</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-manifest">
                         <div class="achievement-icon">📋</div>
                         <h3>Migration Manifest</h3>
                         <p>Cypress spec → Playwright spec • Test counts • Migrated/skipped/blocked</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-rules">
                         <div class="achievement-icon">🔗</div>
                         <h3>Reuses Rules</h3>
                         <p>Same conventions as Code Review Agent • Consistent patterns</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-verification">
                         <div class="achievement-icon">🧪</div>
                         <h3>Verification Mode</h3>
                         <p>Execute migrated tests • Compare vs Cypress baseline • Flag behavioral drift</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="migration-traceability">
                         <div class="achievement-icon">📊</div>
                         <h3>Traceability</h3>
                         <p>Every Cypress test maps to Playwright • Full audit trail</p>
@@ -3038,22 +3038,22 @@
                 <p class="slide-subtitle">Auto-generate test plans from PR or Asana links with Qase integration</p>
 
                 <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 900px;">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="testing-input-sources">
                         <div class="achievement-icon">🔗</div>
                         <h3>Input Sources</h3>
                         <p><strong>PR:</strong> title, description, labels, files changed<br><strong>Asana:</strong> title, subtasks, linked PRs, custom fields</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="testing-plan-output">
                         <div class="achievement-icon">📝</div>
                         <h3>Test Plan Output</h3>
                         <p>Summary • Risk areas • Manual checks • Automation coverage • Links to PR/Asana/Qase</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="testing-qase">
                         <div class="achievement-icon">🎯</div>
                         <h3>Qase Integration</h3>
                         <p>Find cases by ID, component tags, or keywords • Show "found cases" & "missing coverage"</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="testing-slack">
                         <div class="achievement-icon">💬</div>
                         <h3>Slack Commands</h3>
                         <p><code>/qa test plan &lt;link&gt;</code><br>Follow-up in thread • Export checklist for Asana</p>
@@ -3879,6 +3879,616 @@
                             </ul>
                         </div>
                     </div>
+                `
+            },
+
+            // Release Agent Feature Modals
+            'release-github-actions': {
+                icon: '🔧',
+                title: 'GitHub Action Improvements',
+                subtitle: 'Better release communication through improved PR formatting',
+                body: `
+                    <h4>Current Problems</h4>
+                    <ul>
+                        <li>PRs listed in random order without context</li>
+                        <li>No grouping by area, type, or author</li>
+                        <li>Duplicates appear in release notes</li>
+                        <li>Missing PR links and summaries</li>
+                    </ul>
+                    <h4>Improvements</h4>
+                    <ul>
+                        <li><strong>Group PRs</strong> by label, area, or author for easy scanning</li>
+                        <li><strong>Include PR links</strong> with titles and short summaries</li>
+                        <li><strong>Remove duplicates</strong> automatically</li>
+                        <li><strong>Consistent formatting</strong> for improved readability</li>
+                    </ul>
+                    <h4>Example Output</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem; overflow-x: auto;">
+## Release v2.5.0
+
+### Features
+- [#1234] Add payment retry logic - @alice
+- [#1235] New onboarding flow - @bob
+
+### Bug Fixes
+- [#1240] Fix checkout crash on iOS - @charlie
+
+### Backend Changes
+- [#1250] Database migration - @dave</pre>
+                `
+            },
+            'release-summarization': {
+                icon: '📝',
+                title: 'Release Summarization',
+                subtitle: 'AI-powered release summary generation via Slack',
+                body: `
+                    <h4>Slack Command</h4>
+                    <p><code>/qa release summarize &lt;release PR URL&gt;</code></p>
+                    <h4>Output Sections</h4>
+                    <ul>
+                        <li><strong>Overview:</strong> One paragraph summary of the release</li>
+                        <li><strong>Notable Changes:</strong> Bullet list of key changes</li>
+                        <li><strong>Risk Areas:</strong> Known risks based on touched areas</li>
+                        <li><strong>Callouts Needed:</strong> Teams to notify (backend, mobile, etc.)</li>
+                    </ul>
+                    <h4>Example Output</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem; overflow-x: auto;">
+📦 Release v2.5.0 Summary
+
+This release focuses on payment infrastructure
+improvements and fixes critical mobile bugs.
+
+Notable Changes:
+• Payment retry logic with exponential backoff
+• New user onboarding flow (A/B test ready)
+• iOS checkout crash fix affecting 2% of users
+
+Risk Areas:
+⚠️ Payment service - core transaction flow modified
+⚠️ Database - migration required
+
+Callouts Needed:
+📱 Mobile team - iOS changes require smoke test
+💳 Payments team - verify retry in staging</pre>
+                `
+            },
+            'release-asana': {
+                icon: '📋',
+                title: 'Asana Notifications',
+                subtitle: 'Automatic Slack notifications from Asana state changes',
+                body: `
+                    <h4>Trigger: Release Task State Changes</h4>
+                    <p>When release task moves to specific states, bot posts automatically:</p>
+                    <table style="width: 100%; margin: 1rem 0; font-size: 0.9rem;">
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 0.5rem;"><strong>Ready to Deploy</strong></td>
+                            <td style="padding: 0.5rem;">🚀 Release X is ready for deployment</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 0.5rem;"><strong>Completed</strong></td>
+                            <td style="padding: 0.5rem;">✅ Release X deployment completed</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.5rem;"><strong>Apps Published</strong></td>
+                            <td style="padding: 0.5rem;">📱 Apps for Release X are live</td>
+                        </tr>
+                    </table>
+                    <h4>Trigger: New Issue Added</h4>
+                    <p>When a new issue is linked to the release board:</p>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+🐛 New Issue Added to Release v2.5.0
+
+Issue: Checkout fails for guest users
+Possible Introducing PR: #1234
+Severity: High
+Assigned: @charlie
+
+[View in Asana] [View PR]</pre>
+                    <p style="margin-top: 1rem; color: var(--text-muted);"><strong>Prerequisite:</strong> Create a dedicated Release Board in Asana with custom fields for PR linking.</p>
+                `
+            },
+            'release-digest': {
+                icon: '📊',
+                title: 'Automation Results Digest',
+                subtitle: 'Post formatted test results to Slack',
+                body: `
+                    <h4>Slack Command</h4>
+                    <p><code>/qa release post-results &lt;release-id&gt; &lt;test-results-links...&gt;</code></p>
+                    <h4>Formatted Output Includes</h4>
+                    <ul>
+                        <li><strong>Suite Name:</strong> E.g., "Regression Suite", "Smoke Tests"</li>
+                        <li><strong>Pass Rate:</strong> Percentage with visual indicator</li>
+                        <li><strong>Breakdown:</strong> Total / Passed / Failed counts</li>
+                        <li><strong>Key Failing Areas:</strong> Grouped failure categories</li>
+                        <li><strong>Links:</strong> Direct links to detailed results</li>
+                    </ul>
+                    <h4>Example Output</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+🧪 Test Results: Release v2.5.0
+
+Regression Suite
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Pass Rate: 94.2% (847/899)
+❌ Failed: 52 tests
+
+Key Failing Areas:
+• Payments (23 failures) - likely flaky
+• Checkout (18 failures) - needs investigation
+• Login (11 failures) - known issue #456
+
+[View Full Report] [View Failures Only]</pre>
+                `
+            },
+
+            // Code Review Agent Feature Modals
+            'review-playwright-patterns': {
+                icon: '🎭',
+                title: 'Playwright Patterns',
+                subtitle: 'Best practices for reliable, maintainable tests',
+                body: `
+                    <h4>Test Isolation</h4>
+                    <ul>
+                        <li>Each test must be independent - no shared state</li>
+                        <li>Tests can run in any order without affecting results</li>
+                        <li>Use <code>test.beforeEach</code> for setup, not shared variables</li>
+                    </ul>
+                    <h4>Fixtures Usage</h4>
+                    <ul>
+                        <li>Use fixtures for setup/teardown</li>
+                        <li>Share common setup across tests</li>
+                        <li>Proper cleanup after each test</li>
+                    </ul>
+                    <h4>Auto-waiting</h4>
+                    <ul>
+                        <li>Prefer auto-waiting over manual waits</li>
+                        <li>Use <code>await expect(locator).toBeVisible()</code></li>
+                        <li>Avoid <code>page.waitForTimeout()</code></li>
+                    </ul>
+                    <h4>Flake Prevention</h4>
+                    <ul>
+                        <li>No arbitrary timeouts</li>
+                        <li>Use proper assertions with auto-retry</li>
+                        <li>Handle network conditions gracefully</li>
+                    </ul>
+                `
+            },
+            'review-selector-strategy': {
+                icon: '🎯',
+                title: 'Selector Strategy',
+                subtitle: 'Prefer user-facing locators for resilient tests',
+                body: `
+                    <h4>Preferred Selectors (in order)</h4>
+                    <ol>
+                        <li><code>getByRole('button', { name: 'Submit' })</code></li>
+                        <li><code>getByText('Welcome')</code></li>
+                        <li><code>getByLabel('Email')</code></li>
+                        <li><code>getByTestId('submit-btn')</code></li>
+                    </ol>
+                    <h4>Avoid</h4>
+                    <ul>
+                        <li>❌ Complex CSS selectors: <code>.btn-primary.active</code></li>
+                        <li>❌ XPath expressions: <code>//div[@class='form']//button</code></li>
+                        <li>❌ Brittle class-based: <code>.MuiButton-root</code></li>
+                        <li>❌ Index-based: <code>nth(2)</code> without context</li>
+                    </ul>
+                    <h4>Why Role-Based?</h4>
+                    <ul>
+                        <li>Matches how users interact with the page</li>
+                        <li>More resilient to styling changes</li>
+                        <li>Improves accessibility testing</li>
+                        <li>Self-documenting test code</li>
+                    </ul>
+                `
+            },
+            'review-typescript': {
+                icon: '📘',
+                title: 'TypeScript & ESLint',
+                subtitle: 'Code quality and consistency rules',
+                body: `
+                    <h4>TypeScript Rules</h4>
+                    <ul>
+                        <li>Proper typing - no unsafe <code>any</code> unless justified</li>
+                        <li>Correct async/await patterns</li>
+                        <li>Type imports and exports properly</li>
+                        <li>Use strict null checks</li>
+                    </ul>
+                    <h4>ESLint Compliance</h4>
+                    <ul>
+                        <li>Consistent imports (sorted, grouped)</li>
+                        <li>No unused variables</li>
+                        <li>Proper promise handling (no floating promises)</li>
+                        <li>Consistent spacing and formatting</li>
+                    </ul>
+                    <h4>Async Patterns</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+// ✅ Correct
+await page.click('button');
+await expect(page.locator('.result')).toBeVisible();
+
+// ❌ Wrong - missing await
+page.click('button');
+expect(page.locator('.result')).toBeVisible();</pre>
+                `
+            },
+            'review-naming': {
+                icon: '📁',
+                title: 'Naming Conventions',
+                subtitle: 'Consistent file and test naming patterns',
+                body: `
+                    <h4>Test Files</h4>
+                    <p>Pattern: <code>&lt;feature&gt;.&lt;type&gt;.spec.ts</code></p>
+                    <ul>
+                        <li>✅ <code>checkout.e2e.spec.ts</code></li>
+                        <li>✅ <code>login.smoke.spec.ts</code></li>
+                        <li>✅ <code>payment.regression.spec.ts</code></li>
+                        <li>❌ <code>testCheckout.ts</code></li>
+                        <li>❌ <code>checkout-tests.spec.ts</code></li>
+                    </ul>
+                    <h4>Page Objects</h4>
+                    <p>Pattern: <code>&lt;PageName&gt;Page.ts</code></p>
+                    <ul>
+                        <li>✅ <code>CheckoutPage.ts</code></li>
+                        <li>✅ <code>LoginPage.ts</code></li>
+                        <li>❌ <code>checkout-page.ts</code></li>
+                        <li>❌ <code>CheckoutPO.ts</code></li>
+                    </ul>
+                    <h4>Page Object Structure</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+export class CheckoutPage {
+  constructor(private page: Page) {}
+
+  // Locators as readonly properties
+  readonly submitBtn = this.page.getByRole('button', { name: 'Submit' });
+
+  // Actions as methods
+  async fillShippingAddress(address: Address) { ... }
+}</pre>
+                `
+            },
+            'review-github-action': {
+                icon: '⚙️',
+                title: 'GitHub Action',
+                subtitle: 'Automated review on every PR',
+                body: `
+                    <h4>Workflow Configuration</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem; overflow-x: auto;">
+name: Playwright Code Review
+
+on:
+  pull_request:
+    paths:
+      - 'playwright/**'
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Code Review Agent
+        uses: ./actions/playwright-review
+        with:
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+
+      - name: Post Review Comments
+        # Agent posts findings as PR comments</pre>
+                    <h4>Behavior</h4>
+                    <ul>
+                        <li>Triggers automatically on PR open/update</li>
+                        <li>Only runs when <code>playwright/**</code> files change</li>
+                        <li>Posts review comments with line-specific feedback</li>
+                        <li>References rule documentation in each comment</li>
+                    </ul>
+                `
+            },
+            'review-deliverables': {
+                icon: '📄',
+                title: 'Deliverables',
+                subtitle: 'Documentation artifacts for the team',
+                body: `
+                    <h4>AGENT_RULES.md</h4>
+                    <p>Contains all Playwright best practices and patterns:</p>
+                    <ul>
+                        <li>Test isolation requirements</li>
+                        <li>Selector strategy guidelines</li>
+                        <li>Async/await patterns</li>
+                        <li>Flake prevention rules</li>
+                        <li>TypeScript requirements</li>
+                    </ul>
+                    <h4>CONVENTIONS.md</h4>
+                    <p>Contains naming and structure conventions:</p>
+                    <ul>
+                        <li>File naming patterns</li>
+                        <li>Page object structure</li>
+                        <li>Test organization</li>
+                        <li>Import conventions</li>
+                    </ul>
+                    <h4>Key Principle</h4>
+                    <p style="padding: 1rem; background: var(--surface); border-radius: 8px; border-left: 3px solid var(--primary);">
+                        "Every finding must reference a specific rule from the documentation"
+                    </p>
+                `
+            },
+
+            // Migration Agent Feature Modals
+            'migration-fidelity': {
+                icon: '✅',
+                title: 'Fidelity First',
+                subtitle: 'Exact behavior preservation during migration',
+                body: `
+                    <h4>Same Assertions & Flows</h4>
+                    <ul>
+                        <li>Every assertion in Cypress maps to equivalent Playwright assertion</li>
+                        <li>Test flow steps are preserved exactly</li>
+                        <li>No simplification or "optimization" of test logic</li>
+                    </ul>
+                    <h4>Same Coverage</h4>
+                    <ul>
+                        <li>Migrated suite covers same scenarios</li>
+                        <li>No tests dropped during migration</li>
+                        <li>Edge cases preserved</li>
+                    </ul>
+                    <h4>Predictable Test Name Mapping</h4>
+                    <ul>
+                        <li>Cypress test names map directly to Playwright</li>
+                        <li>Easy to find corresponding tests</li>
+                        <li>Audit trail for verification</li>
+                    </ul>
+                `
+            },
+            'migration-no-cheating': {
+                icon: '🚫',
+                title: 'No Cheating',
+                subtitle: 'Strict rules to prevent shortcuts',
+                body: `
+                    <h4>The Agent Will NOT:</h4>
+                    <ul>
+                        <li>❌ <strong>Remove assertions</strong> to make tests pass</li>
+                        <li>❌ <strong>Reduce scope</strong> of what's being tested</li>
+                        <li>❌ <strong>Add arbitrary waits</strong> to hide timing issues</li>
+                        <li>❌ <strong>Skip flaky tests</strong> without documentation</li>
+                        <li>❌ <strong>Change test behavior</strong> to simplify migration</li>
+                    </ul>
+                    <h4>Instead, It Will:</h4>
+                    <ul>
+                        <li>✅ Flag tests that need manual review</li>
+                        <li>✅ Document migration challenges</li>
+                        <li>✅ Preserve original test intent</li>
+                        <li>✅ Request human decision on ambiguous cases</li>
+                    </ul>
+                `
+            },
+            'migration-manifest': {
+                icon: '📋',
+                title: 'Migration Manifest',
+                subtitle: 'Complete tracking of migration progress',
+                body: `
+                    <h4>Manifest Contents</h4>
+                    <ul>
+                        <li><strong>Cypress spec → Playwright spec</strong> mapping</li>
+                        <li><strong>Test counts</strong> per file</li>
+                        <li><strong>Status</strong> for each test: migrated / skipped / blocked</li>
+                        <li><strong>Notes</strong> on any issues encountered</li>
+                    </ul>
+                    <h4>Example Manifest Entry</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+{
+  "cypress": "cypress/e2e/checkout.cy.ts",
+  "playwright": "playwright/tests/checkout.spec.ts",
+  "tests": {
+    "total": 12,
+    "migrated": 10,
+    "skipped": 1,
+    "blocked": 1
+  },
+  "notes": [
+    "Test 'handles iframe' blocked - needs manual review",
+    "Test 'visual regression' skipped - not supported"
+  ]
+}</pre>
+                `
+            },
+            'migration-rules': {
+                icon: '🔗',
+                title: 'Reuses Rules',
+                subtitle: 'Consistent with Code Review Agent standards',
+                body: `
+                    <h4>Shared Conventions</h4>
+                    <ul>
+                        <li>Same file naming patterns from CONVENTIONS.md</li>
+                        <li>Same selector strategy from AGENT_RULES.md</li>
+                        <li>Same TypeScript requirements</li>
+                        <li>Same page object structure</li>
+                    </ul>
+                    <h4>Benefits</h4>
+                    <ul>
+                        <li>Migrated tests pass Code Review Agent validation</li>
+                        <li>No style conflicts between migrated and new tests</li>
+                        <li>Single source of truth for conventions</li>
+                        <li>Team learns one set of patterns</li>
+                    </ul>
+                `
+            },
+            'migration-verification': {
+                icon: '🧪',
+                title: 'Verification Mode',
+                subtitle: 'Automated comparison of test behavior',
+                body: `
+                    <h4>How It Works</h4>
+                    <ul>
+                        <li><strong>Execute migrated tests</strong> in Playwright</li>
+                        <li><strong>Compare results</strong> against Cypress baseline</li>
+                        <li><strong>Flag behavioral drift</strong> where outcomes differ</li>
+                    </ul>
+                    <h4>What Gets Compared</h4>
+                    <ul>
+                        <li>Pass/fail status for each test</li>
+                        <li>Assertion counts and types</li>
+                        <li>Test duration (significant deviations)</li>
+                        <li>Network requests made</li>
+                    </ul>
+                    <h4>Output Report</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+Verification Report: checkout.spec.ts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ 10/12 tests match Cypress behavior
+⚠️ 2 tests need review:
+  - "handles timeout" - different error message
+  - "validates form" - extra assertion in PW</pre>
+                `
+            },
+            'migration-traceability': {
+                icon: '📊',
+                title: 'Traceability',
+                subtitle: 'Full audit trail from Cypress to Playwright',
+                body: `
+                    <h4>Every Test Is Tracked</h4>
+                    <ul>
+                        <li>Cypress test ID → Playwright test ID</li>
+                        <li>Original file → Migrated file</li>
+                        <li>Migration date and version</li>
+                        <li>Any modifications made</li>
+                    </ul>
+                    <h4>Audit Trail Benefits</h4>
+                    <ul>
+                        <li>Easy to find what changed during migration</li>
+                        <li>Debug issues by comparing original</li>
+                        <li>Compliance and documentation</li>
+                        <li>Rollback capability if needed</li>
+                    </ul>
+                `
+            },
+
+            // Testing Agent Feature Modals
+            'testing-input-sources': {
+                icon: '🔗',
+                title: 'Input Sources',
+                subtitle: 'Gather context from PRs and Asana tasks',
+                body: `
+                    <h4>From GitHub PR</h4>
+                    <ul>
+                        <li><strong>Title & Description:</strong> Understanding the change</li>
+                        <li><strong>Labels:</strong> Area, priority, type of change</li>
+                        <li><strong>Files Changed:</strong> Impact analysis</li>
+                        <li><strong>Commits:</strong> Detailed change history</li>
+                    </ul>
+                    <h4>From Asana Task</h4>
+                    <ul>
+                        <li><strong>Title & Description:</strong> Feature context</li>
+                        <li><strong>Subtasks:</strong> Detailed requirements</li>
+                        <li><strong>Linked PRs:</strong> Related code changes</li>
+                        <li><strong>Custom Fields:</strong> Component, priority</li>
+                    </ul>
+                    <h4>Impacted Areas Detection</h4>
+                    <p>Based on files changed + labels + components, the agent identifies:</p>
+                    <ul>
+                        <li>Which features are affected</li>
+                        <li>Potential side effects</li>
+                        <li>Related test areas</li>
+                    </ul>
+                `
+            },
+            'testing-plan-output': {
+                icon: '📝',
+                title: 'Test Plan Output',
+                subtitle: 'Structured, actionable test plan',
+                body: `
+                    <h4>Test Plan Sections</h4>
+                    <ul>
+                        <li><strong>Summary of Change:</strong> What's being tested and why</li>
+                        <li><strong>Risk Areas:</strong> High/Medium/Low with reasoning</li>
+                        <li><strong>Manual Checks:</strong> Step-by-step test cases</li>
+                        <li><strong>Automation Coverage:</strong> Existing tests that apply</li>
+                        <li><strong>Links:</strong> PR, Asana, Qase references</li>
+                    </ul>
+                    <h4>Example Output</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem; overflow-x: auto;">
+# Test Plan: Payment Retry Logic (#1234)
+
+## Summary
+Implements retry logic for failed payments
+with exponential backoff (3 attempts).
+
+## Risk Areas
+| Area | Risk | Reason |
+|------|------|--------|
+| Payment | 🔴 High | Core flow modified |
+| Checkout UX | 🟡 Med | Error messages |
+
+## Manual Checks
+- [ ] Verify retry on transient failures
+- [ ] Confirm no retry on invalid card
+- [ ] Check error message display</pre>
+                `
+            },
+            'testing-qase': {
+                icon: '🎯',
+                title: 'Qase Integration',
+                subtitle: 'Link test plans to existing test cases',
+                body: `
+                    <h4>Finding Relevant Cases</h4>
+                    <table style="width: 100%; margin: 1rem 0; font-size: 0.9rem;">
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 0.5rem;"><strong>Explicit IDs</strong></td>
+                            <td style="padding: 0.5rem;">Case IDs in PR/Asana text</td>
+                            <td style="padding: 0.5rem;">✅ High reliability</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border);">
+                            <td style="padding: 0.5rem;"><strong>Component Tags</strong></td>
+                            <td style="padding: 0.5rem;">Map repo paths to Qase</td>
+                            <td style="padding: 0.5rem;">✅ High reliability</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.5rem;"><strong>Keyword Search</strong></td>
+                            <td style="padding: 0.5rem;">Search by feature keywords</td>
+                            <td style="padding: 0.5rem;">⚠️ Medium (can be noisy)</td>
+                        </tr>
+                    </table>
+                    <h4>Output Format</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+## Qase Cases
+
+### Found Cases (5)
+| Case ID | Title | Suite |
+|---------|-------|-------|
+| QA-123 | Payment retry on timeout | Payments |
+| QA-124 | Payment failure handling | Payments |
+
+### Missing Coverage Suggestions
+| Suggested Title | Reason |
+|----------------|--------|
+| Exponential backoff | New feature |
+| Max retry limit | Boundary condition |</pre>
+                `
+            },
+            'testing-slack': {
+                icon: '💬',
+                title: 'Slack Commands',
+                subtitle: 'Interactive test planning in Slack',
+                body: `
+                    <h4>Generate Test Plan</h4>
+                    <p><code>/qa test plan &lt;PR URL or Asana link&gt;</code></p>
+                    <p>Bot posts complete test plan in the channel.</p>
+                    <h4>Follow-up in Thread</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+User: /qa test plan github.com/org/repo/pull/1234
+
+Bot: [Posts test plan]
+
+User: expand on payment edge cases
+
+Bot: [Posts detailed edge cases for payments]</pre>
+                    <h4>Export for Asana</h4>
+                    <pre style="background: var(--surface); padding: 1rem; border-radius: 8px; font-size: 0.8rem;">
+User: export as checklist
+
+Bot:
+Here's a pasteable checklist for Asana:
+
+- [ ] Verify retry triggers on transient failures
+- [ ] Confirm no retry on permanent failures
+- [ ] Check error messages display correctly
+- [ ] Run Qase cases: QA-123, QA-124, QA-125</pre>
                 `
             }
         };
