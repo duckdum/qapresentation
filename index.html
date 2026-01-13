@@ -3908,8 +3908,8 @@
                     }
                 });
 
-                // Add click handlers to all clickable cards
-                document.querySelectorAll('.achievement-card.clickable').forEach(card => {
+                // Add click handlers to all clickable cards (achievement cards and agent boxes)
+                document.querySelectorAll('.clickable[data-modal]').forEach(card => {
                     card.addEventListener('click', (e) => {
                         e.stopPropagation();
                         const modalId = card.dataset.modal;
