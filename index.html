@@ -1,0 +1,3042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA - 2025 Recap & 2026 Q1 Planning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Premium Dark Theme with Thunkable Accent */
+            --primary: #E94E4E;
+            --primary-dark: #D43D3D;
+            --primary-light: #FF7676;
+            --secondary: #FF6B6B;
+            --accent: #4ECDC4;
+            --accent-blue: #60A5FA;
+            --background: #09090B;
+            --background-light: #18181B;
+            --surface: #1C1C1F;
+            --surface-light: #27272A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
+            --success: #10B981;
+            --warning: #FBBF24;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-light: rgba(255, 255, 255, 0.1);
+            --glow: rgba(233, 78, 78, 0.5);
+            --glow-accent: rgba(78, 205, 196, 0.4);
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Background gradient animation */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--background);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(233, 78, 78, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(78, 205, 196, 0.08) 0%, transparent 50%);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(180deg, var(--background) 0%, transparent 100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            height: 28px;
+            width: auto;
+            opacity: 0.9;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border-light);
+        }
+
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.875rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .logo-text span {
+            color: var(--text-secondary);
+        }
+
+        .slide-indicator {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .indicator-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .indicator-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--glow);
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        .indicator-dot:hover:not(.active) {
+            background: var(--text-secondary);
+        }
+
+        /* Main container */
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        /* Slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 4rem 4rem;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        /* Slide content */
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .slide-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .slide-tag.q1 { background: rgba(233, 78, 78, 0.1); border-color: rgba(233, 78, 78, 0.2); color: var(--primary-light); }
+        .slide-tag.q2 { background: rgba(78, 205, 196, 0.1); border-color: rgba(78, 205, 196, 0.2); color: var(--accent); }
+        .slide-tag.q3 { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.2); color: var(--accent-blue); }
+        .slide-tag.q4 { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .slide-tag.planning { background: rgba(233, 78, 78, 0.1); border-color: rgba(233, 78, 78, 0.2); color: var(--primary-light); }
+
+        .slide-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .slide-title .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-title .highlight-green {
+            background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        /* Highlights grid */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            max-width: 1000px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .highlight-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            border-color: var(--border-light);
+            background: var(--surface-light);
+        }
+
+        .highlight-card .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--surface-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .highlight-card h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Image placeholder */
+        .image-placeholder {
+            width: 100%;
+            max-width: 800px;
+            min-height: 300px;
+            background: var(--surface);
+            border: 1px dashed var(--border-light);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            transition: all 0.3s ease;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .image-placeholder:hover {
+            border-color: rgba(233, 78, 78, 0.3);
+            background: var(--surface-light);
+        }
+
+        .image-placeholder .placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .image-placeholder p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Actual images */
+        .slide-image {
+            width: 100%;
+            max-width: 900px;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 16px;
+            margin: 2rem auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: block;
+        }
+
+        /* Table */
+        .task-table-wrapper {
+            overflow-x: auto;
+            margin: 2rem auto;
+            max-width: 1100px;
+        }
+
+        .task-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+        }
+
+        .task-table thead th {
+            background: rgba(233, 78, 78, 0.06);
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-light);
+            white-space: nowrap;
+        }
+
+        .task-table thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        .task-table thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .task-table tbody td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .task-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .task-table tbody tr:hover {
+            background: var(--surface);
+        }
+
+        .task-table tbody tr:hover td {
+            color: var(--text-primary);
+        }
+
+        .task-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 12px;
+        }
+
+        .task-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 12px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-badge.planned {
+            background: rgba(74, 144, 217, 0.1);
+            color: var(--accent-blue);
+        }
+
+        .status-badge.in-progress {
+            background: rgba(78, 205, 196, 0.1);
+            color: #2DB5AD;
+        }
+
+        .status-badge.high {
+            background: rgba(233, 78, 78, 0.1);
+            color: var(--primary);
+        }
+
+        .status-badge.medium {
+            background: rgba(253, 203, 110, 0.2);
+            color: #D4A017;
+        }
+
+        /* Navigation arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-arrow:hover {
+            background: var(--surface-light);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px var(--glow);
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .nav-arrow.disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+        }
+
+        .nav-arrow.disabled:hover {
+            background: var(--surface);
+            border-color: var(--border-light);
+            box-shadow: none;
+        }
+
+        .nav-arrow svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+        }
+
+        .nav-arrow:hover svg {
+            color: var(--text-primary);
+        }
+
+        .nav-prev {
+            left: 2rem;
+        }
+
+        .nav-next {
+            right: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(0deg, var(--background) 0%, transparent 100%);
+        }
+
+        .slide-counter {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .slide-counter span {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .keyboard-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            height: 24px;
+            padding: 0 0.4rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* List styles */
+        .feature-list {
+            list-style: none;
+            text-align: left;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list .check {
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .feature-list .check svg {
+            width: 14px;
+            height: 14px;
+            color: white;
+        }
+
+        .feature-list .text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .feature-list .text strong {
+            color: var(--text-primary);
+        }
+
+        /* Goals Cards */
+        .goals-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem auto;
+            flex-wrap: wrap;
+            max-width: 900px;
+        }
+
+        .goal-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 400px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .goal-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(233, 78, 78, 0.3);
+            box-shadow: 0 12px 32px var(--shadow), 0 0 40px rgba(233, 78, 78, 0.1);
+        }
+
+        .goal-card .goal-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .goal-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .goal-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Emphasis box */
+        .emphasis-box {
+            margin-top: 2rem;
+            padding: 1.5rem 2rem;
+            background: rgba(233, 78, 78, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(233, 78, 78, 0.15);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .emphasis-box p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .emphasis-box strong {
+            color: var(--primary);
+        }
+
+        .emphasis-box .accent {
+            color: var(--accent);
+        }
+
+        /* Architecture diagram */
+        .architecture-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 950px;
+            margin: 2rem auto;
+        }
+
+        /* Agent cards row */
+        .agents-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .agent-card {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .agent-card:hover {
+            border-color: rgba(233, 78, 78, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--shadow);
+        }
+
+        .agent-card .agent-icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .agent-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .agent-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header, .footer {
+                padding: 1rem 1.5rem;
+            }
+
+            .slide {
+                padding: 5rem 1.5rem 4rem;
+            }
+
+            .nav-arrow {
+                width: 44px;
+                height: 44px;
+            }
+
+            .nav-prev {
+                left: 1rem;
+            }
+
+            .nav-next {
+                right: 1rem;
+            }
+
+            .stats-row {
+                gap: 2rem;
+            }
+
+            .stat-value {
+                font-size: 2.5rem;
+            }
+
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .agents-row {
+                grid-template-columns: 1fr;
+            }
+
+            .goals-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .hero-stat::after {
+                display: none;
+            }
+
+            .hero-stat-value {
+                font-size: 2rem;
+            }
+
+            .hero-main-title {
+                font-size: clamp(3rem, 14vw, 5rem);
+            }
+
+            .hero-divider {
+                margin-top: 3rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-60px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(60px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes drawLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 120px;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+
+        /* Hero Slide Styles - Premium Dark */
+        .hero-slide {
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(233, 78, 78, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(78, 205, 196, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 60%, rgba(96, 165, 250, 0.06) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* Animated gradient orbs */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-orb-1 {
+            width: 600px;
+            height: 600px;
+            top: -20%;
+            left: 30%;
+            background: rgba(233, 78, 78, 0.2);
+            animation: orbFloat1 15s ease-in-out infinite;
+        }
+
+        .hero-orb-2 {
+            width: 400px;
+            height: 400px;
+            bottom: 10%;
+            right: 10%;
+            background: rgba(78, 205, 196, 0.15);
+            animation: orbFloat2 18s ease-in-out infinite;
+        }
+
+        .hero-orb-3 {
+            width: 300px;
+            height: 300px;
+            top: 40%;
+            left: 5%;
+            background: rgba(96, 165, 250, 0.1);
+            animation: orbFloat3 20s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, 20px) scale(1.05); }
+            66% { transform: translate(-20px, 10px) scale(0.95); }
+        }
+
+        @keyframes orbFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-25px, -15px) scale(1.1); }
+            66% { transform: translate(15px, 25px) scale(0.9); }
+        }
+
+        @keyframes orbFloat3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.08); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+
+        .hero-badge-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-muted), transparent);
+        }
+
+        .hero-badge-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                transform: translateY(-20px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .hero-main-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(4rem, 14vw, 10rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+
+        .hero-main-title .year {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A8A 50%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-main-title .year::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+
+        .hero-main-title .year-2026 {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 50%, #A5F3FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-main-title .separator {
+            display: block;
+            font-size: 0.4em;
+            color: var(--text-muted);
+            margin: 0.25em 0;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.7s;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.9s;
+        }
+
+        .hero-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 100px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 24px rgba(233, 78, 78, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(233, 78, 78, 0.5);
+        }
+
+        .hero-cta-button:hover::before {
+            opacity: 1;
+        }
+
+        .hero-cta-button span,
+        .hero-cta-button svg {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta-button svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta-button:hover svg {
+            transform: translateX(4px);
+        }
+
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 4rem;
+            opacity: 0;
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 1.1s;
+        }
+
+        .hero-divider-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--text-muted), transparent);
+        }
+
+        .hero-divider-text {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            margin-top: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 1.3s;
+        }
+
+        .hero-stat {
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-stat::after {
+            content: '';
+            position: absolute;
+            right: -2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: var(--border-light);
+        }
+
+        .hero-stat:last-child::after {
+            display: none;
+        }
+
+        .hero-stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Legacy glow classes - kept for backwards compatibility */
+        .hero-glow {
+            display: none;
+        }
+
+        /* Question slide styles */
+        .question-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .question-title .highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .question-title .highlight-green {
+            background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Images row for side-by-side display */
+        .images-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            max-width: 1400px;
+        }
+
+        .image-card {
+            flex: 1;
+            min-width: 400px;
+            max-width: 650px;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        /* Single large image */
+        .image-single {
+            max-width: 1100px;
+            margin: 1.5rem auto;
+        }
+
+        .image-single img {
+            width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        /* Stat highlight */
+        .stat-highlight {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Large stat highlight */
+        .stat-highlight-large {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number-large {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-text-large {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Achievement cards grid - Ultra Premium Bento Style */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto auto;
+            gap: 1.25rem;
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            perspective: 1000px;
+        }
+
+        .achievement-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+        }
+
+        /* Animated gradient border */
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1.5px;
+            background: linear-gradient(
+                135deg,
+                rgba(78, 205, 196, 0.6) 0%,
+                rgba(96, 165, 250, 0.3) 25%,
+                rgba(78, 205, 196, 0.1) 50%,
+                rgba(96, 165, 250, 0.3) 75%,
+                rgba(78, 205, 196, 0.6) 100%
+            );
+            background-size: 300% 300%;
+            animation: borderGlow 4s ease infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Inner glow effect */
+        .achievement-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(180deg, rgba(78, 205, 196, 0.08) 0%, transparent 100%);
+            border-radius: 24px 24px 0 0;
+            pointer-events: none;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-12px) rotateX(5deg);
+            box-shadow:
+                0 30px 60px rgba(78, 205, 196, 0.2),
+                0 0 40px rgba(78, 205, 196, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating icon container */
+        .achievement-icon {
+            position: relative;
+            z-index: 2;
+            font-size: 2.75rem;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        .achievement-card:nth-child(2) .achievement-icon { animation-delay: 0.5s; }
+        .achievement-card:nth-child(3) .achievement-icon { animation-delay: 1s; }
+        .achievement-card:nth-child(4) .achievement-icon { animation-delay: 1.5s; }
+        .achievement-card:nth-child(5) .achievement-icon { animation-delay: 2s; }
+        .achievement-card:nth-child(6) .achievement-icon { animation-delay: 2.5s; }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .achievement-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: -0.01em;
+        }
+
+        .achievement-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+
+        /* Accent variations for visual interest */
+        .achievement-card:nth-child(1)::before {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.7) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .achievement-card:nth-child(2)::before {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.6) 0%, rgba(167, 139, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .achievement-card:nth-child(3)::before {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.5) 0%, rgba(233, 78, 78, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .achievement-card:nth-child(4)::before {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.6) 0%, rgba(78, 205, 196, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .achievement-card:nth-child(5)::before {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.5) 0%, rgba(167, 139, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .achievement-card:nth-child(6)::before {
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.6) 0%, rgba(251, 191, 36, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        @media (max-width: 900px) {
+            .achievements-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Q3 Blue highlight */
+        .highlight-blue {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .question-title .highlight-blue {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Q3 Grid color variations */
+        .q3-grid .achievement-card:nth-child(1)::before {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.7) 0%, rgba(147, 197, 253, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q3-grid .achievement-card:nth-child(2)::before {
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.6) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q3-grid .achievement-card:nth-child(3)::before {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.6) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q3-grid .achievement-card:nth-child(4)::before {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.5) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q3-grid .achievement-card:nth-child(5)::before {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.6) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q3-grid .achievement-card:nth-child(6)::before {
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.5) 0%, rgba(251, 146, 60, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        /* Stacked images for presentations */
+        .images-row-stacked {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 1.5rem auto;
+            max-width: 1200px;
+            flex-wrap: wrap;
+        }
+
+        .stacked-image {
+            flex: 1;
+            min-width: 350px;
+            max-width: 550px;
+            height: auto;
+            max-height: 55vh;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Reality note */
+        .reality-note {
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: rgba(233, 78, 78, 0.08);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 12px 12px 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .reality-note p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Q4 Green highlight */
+        .highlight-green-alt {
+            background: linear-gradient(135deg, var(--success) 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .question-title .highlight-green-alt {
+            background: linear-gradient(135deg, var(--success) 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Q4 Grid color variations */
+        .q4-grid .achievement-card:nth-child(1)::before {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.7) 0%, rgba(52, 211, 153, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q4-grid .achievement-card:nth-child(2)::before {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.6) 0%, rgba(16, 185, 129, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q4-grid .achievement-card:nth-child(3)::before {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.5) 0%, rgba(16, 185, 129, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q4-grid .achievement-card:nth-child(4)::before {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.6) 0%, rgba(16, 185, 129, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q4-grid .achievement-card:nth-child(5)::before {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.5) 0%, rgba(96, 165, 250, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        .q4-grid .achievement-card:nth-child(6)::before {
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.5) 0%, rgba(251, 191, 36, 0.4) 100%);
+            background-size: 200% 200%;
+        }
+
+        /* Stat comparison boxes */
+        .stat-comparison {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem auto;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            position: relative;
+            padding: 1.5rem 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box.warning {
+            background: rgba(233, 78, 78, 0.1);
+            border: 1px solid rgba(233, 78, 78, 0.3);
+        }
+
+        .stat-box.warning .stat-number-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-box.neutral {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .stat-box.neutral .stat-number-box {
+            background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number-box {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label-box {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Planning Transition Slide */
+        .planning-transition-slide {
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .planning-transition-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse 100% 80% at 50% 20%, rgba(233, 78, 78, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .planning-transition-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .planning-transition-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .planning-transition-badge .badge-line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .planning-transition-badge .badge-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .planning-transition-title {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .planning-transition-title .year-label {
+            display: block;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        .planning-transition-title .year-number {
+            display: block;
+            font-size: clamp(6rem, 18vw, 14rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF8A8A 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .planning-transition-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Focus Grid */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 2.5rem auto;
+        }
+
+        .focus-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .focus-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .focus-card:hover {
+            border-color: rgba(233, 78, 78, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .focus-card:hover::before {
+            opacity: 1;
+        }
+
+        .focus-card.primary {
+            border-color: rgba(233, 78, 78, 0.3);
+            background: rgba(233, 78, 78, 0.05);
+        }
+
+        .focus-card.primary::before {
+            opacity: 1;
+        }
+
+        .focus-number {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .focus-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .focus-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .focus-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 700px) {
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Pain Points Grid */
+        .pain-points-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .pain-point-card {
+            background: rgba(233, 78, 78, 0.05);
+            border: 1px solid rgba(233, 78, 78, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .pain-point-card:hover {
+            border-color: rgba(233, 78, 78, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .pain-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pain-point-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pain-point-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .solution-callout {
+            margin-top: 2rem;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%);
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            border-radius: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .solution-callout p {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin: 0;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .pain-points-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Agents Diagram */
+        .agents-diagram {
+            max-width: 1100px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .diagram-hub {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.25rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(233, 78, 78, 0.3);
+        }
+
+        .hub-icon {
+            font-size: 2rem;
+        }
+
+        .diagram-hub span {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            letter-spacing: 0.02em;
+        }
+
+        .diagram-connections {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .connection-line {
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--border-light) 100%);
+        }
+
+        .diagram-connections::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 900px;
+            height: 2px;
+            background: var(--border-light);
+        }
+
+        .agents-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .agent-box {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .agent-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            top: -20px;
+            background: var(--border-light);
+        }
+
+        .agent-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .agent-box.release { border-color: rgba(233, 78, 78, 0.3); }
+        .agent-box.release:hover { box-shadow: 0 15px 30px rgba(233, 78, 78, 0.2); }
+
+        .agent-box.review { border-color: rgba(96, 165, 250, 0.3); }
+        .agent-box.review:hover { box-shadow: 0 15px 30px rgba(96, 165, 250, 0.2); }
+
+        .agent-box.testing { border-color: rgba(78, 205, 196, 0.3); }
+        .agent-box.testing:hover { box-shadow: 0 15px 30px rgba(78, 205, 196, 0.2); }
+
+        .agent-box.migration { border-color: rgba(251, 191, 36, 0.3); }
+        .agent-box.migration:hover { box-shadow: 0 15px 30px rgba(251, 191, 36, 0.2); }
+
+        .agent-box.automation { border-color: rgba(167, 139, 250, 0.3); }
+        .agent-box.automation:hover { box-shadow: 0 15px 30px rgba(167, 139, 250, 0.2); }
+
+        .agent-box-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .agent-box h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .agent-box p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        @media (max-width: 900px) {
+            .agents-grid-5 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .agent-box::before {
+                display: none;
+            }
+            .diagram-connections::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .agents-grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Roadmap Grid Styles */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 1150px;
+            margin: 1.5rem auto;
+            font-size: 0.75rem;
+        }
+
+        .roadmap-header {
+            background: var(--surface);
+            padding: 0.75rem 0.5rem;
+            font-weight: 600;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .roadmap-category {
+            background: var(--surface-light);
+            padding: 0.75rem 0.5rem;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: center;
+            border-left: 3px solid;
+        }
+
+        .playwright-cat {
+            background: rgba(233, 78, 78, 0.1);
+            color: var(--primary-light);
+            border-left-color: var(--primary);
+        }
+
+        .agents-cat {
+            background: rgba(251, 191, 36, 0.1);
+            color: #FBBF24;
+            border-left-color: #FBBF24;
+        }
+
+        .qa-cat {
+            background: rgba(96, 165, 250, 0.1);
+            color: var(--accent-blue);
+            border-left-color: var(--accent-blue);
+        }
+
+        .roadmap-cell {
+            background: var(--background);
+            padding: 0.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .task-link {
+            display: block;
+            padding: 0.2rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.7rem;
+            line-height: 1.35;
+            transition: color 0.2s ease;
+        }
+
+        .task-link:hover {
+            color: var(--accent);
+        }
+
+        .sprint-tag {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
+            background: rgba(78, 205, 196, 0.2);
+            color: var(--accent);
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 0.25rem;
+        }
+
+        .priority-goal {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
+            background: rgba(167, 139, 250, 0.25);
+            color: #A78BFA;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        .priority-high {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
+            background: rgba(244, 114, 182, 0.25);
+            color: #F472B6;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        .priority-medium {
+            display: inline-block;
+            padding: 0.1rem 0.3rem;
+            background: rgba(251, 191, 36, 0.25);
+            color: #FBBF24;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        .docs-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.1) 0%, rgba(78, 205, 196, 0.1) 100%);
+            border: 1px solid rgba(233, 78, 78, 0.3);
+            border-radius: 100px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .docs-link:hover {
+            background: linear-gradient(135deg, rgba(233, 78, 78, 0.2) 0%, rgba(78, 205, 196, 0.2) 100%);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(233, 78, 78, 0.2);
+        }
+
+        @media (max-width: 900px) {
+            .roadmap-grid {
+                grid-template-columns: 80px 1fr 1fr 1fr;
+                font-size: 0.65rem;
+            }
+
+            .task-link {
+                font-size: 0.6rem;
+            }
+
+            .roadmap-category {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="https://cdn.prod.website-files.com/63b59ece6123439ac23e226f/63ec5a28f3741a2ccfae6c0b_thunkableLogo-white.svg" alt="Thunkable" class="logo-img">
+            <div class="logo-divider"></div>
+            <div class="logo-text"><span>Quality Assurance</span></div>
+        </div>
+        <div class="slide-indicator" id="slideIndicator"></div>
+    </header>
+
+    <!-- Main Presentation -->
+    <div class="presentation-container" id="presentationContainer">
+
+        <!-- Slide 1: Hero Title -->
+        <section class="slide hero-slide active" data-slide="0">
+            <!-- Animated gradient orbs -->
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-line"></span>
+                    <span class="hero-badge-text">Quality Assurance Team</span>
+                    <span class="hero-badge-line"></span>
+                </div>
+
+                <h1 class="hero-main-title">
+                    <span class="year">2025</span> Recap
+                    <span class="separator">&</span>
+                    <span class="year-2026">2026</span> Planning
+                </h1>
+
+            </div>
+        </section>
+
+        <!-- Slide 2: Q1 Question -->
+        <section class="slide" data-slide="1">
+            <div class="slide-content">
+                <h1 class="question-title">Do you remember what we did in <span class="highlight">Q1</span> last year?</h1>
+            </div>
+        </section>
+
+        <!-- Slide 3: Q1 Reflection -->
+        <section class="slide" data-slide="2">
+            <div class="slide-content">
+                <h1 class="question-title">What <span class="highlight-green">worked well</span> and what <span class="highlight">didn't</span> in 2025?</h1>
+            </div>
+        </section>
+
+        <!-- Slide 4: Q1 2025 - Review Process -->
+        <section class="slide" data-slide="3">
+            <div class="slide-content">
+                <div class="slide-tag q1">Q1 2025</div>
+                <h1 class="slide-title">We set <span class="highlight">individual goals</span> and a process to review them</h1>
+
+                <div class="image-single">
+                    <img src="review-proccess.png" alt="Performance Review Timeline">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Q1 2025 - Team Goals -->
+        <section class="slide" data-slide="4">
+            <div class="slide-content">
+                <div class="slide-tag q1">Q1 2025</div>
+                <h1 class="slide-title">We set <span class="highlight">team</span> & <span class="highlight-green">individual</span> goals</h1>
+
+                <div class="image-single">
+                    <img src="team-gols.png" alt="Team Goals H1 2025">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Q1 2025 - Tasks Completed -->
+        <section class="slide" data-slide="5">
+            <div class="slide-content">
+                <div class="slide-tag q1">Q1 2025</div>
+
+                <div class="stat-highlight-large">
+                    <span class="stat-number-large">~81%</span>
+                    <span class="stat-text-large">of tasks completed + in progress</span>
+                </div>
+
+                <div class="image-single">
+                    <img src="planned-and-completed-tasks.png" alt="Planned and Completed Tasks">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Q2 Question -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <h1 class="question-title">What about <span class="highlight-green">Q2</span>?</h1>
+            </div>
+        </section>
+
+        <!-- Slide 8: Q2 2025 Highlights -->
+        <section class="slide" data-slide="7">
+            <div class="slide-content">
+                <div class="slide-tag q2">Q2 2025</div>
+                <h1 class="slide-title">Q2 <span class="highlight-green">Highlights</span></h1>
+
+                <div class="achievements-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🤖</div>
+                        <h3>AI Study Group</h3>
+                        <p>Team-led presentations</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💬</div>
+                        <h3>Early Feedback</h3>
+                        <p>Shared before task completion</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🐛</div>
+                        <h3>Bug Reviews</h3>
+                        <p>More detailed data in meetings</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🛡️</div>
+                        <h3>Few Critical Bugs</h3>
+                        <p>In production</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🤝</div>
+                        <h3>Positive Feedback</h3>
+                        <p>From team leads planning</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎯</div>
+                        <h3>Goals Reviewed</h3>
+                        <p>Aligned with company direction</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Q2 2025 Tasks Completed -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <div class="slide-tag q2">Q2 2025</div>
+
+                <div class="stat-highlight-large">
+                    <span class="stat-number-large" style="background: linear-gradient(135deg, var(--accent) 0%, #7EDDD6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">~90%</span>
+                    <span class="stat-text-large">of tasks completed</span>
+                </div>
+
+                <div class="image-single">
+                    <img src="q2-tasks-completed.png" alt="Q2 Tasks Completed">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Q3 Question -->
+        <section class="slide" data-slide="9">
+            <div class="slide-content">
+                <h1 class="question-title">What happened in <span class="highlight-blue">Q3</span>?</h1>
+            </div>
+        </section>
+
+        <!-- Slide 11: Q3 2025 Highlights -->
+        <section class="slide" data-slide="10">
+            <div class="slide-content">
+                <div class="slide-tag q3">Q3 2025</div>
+                <h1 class="slide-title">Q3 <span class="highlight-blue">Highlights</span></h1>
+
+                <div class="achievements-grid q3-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎭</div>
+                        <h3>Playwright Migration</h3>
+                        <p>Decided to migrate our test suite</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📊</div>
+                        <h3>Team Presentation</h3>
+                        <p>Shared Playwright knowledge with team</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💳</div>
+                        <h3>Payments Automation</h3>
+                        <p>E2E test setup for payments</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🧪</div>
+                        <h3>Heavy Manual QA</h3>
+                        <p>AI features, Expo, DB, packaging</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🤖</div>
+                        <h3>AI Features Testing</h3>
+                        <p>Project gen, omnibar, and more</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🛑</div>
+                        <h3>Pushed Back</h3>
+                        <p>Thunkable DB scope concerns</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Playwright Presentation -->
+        <section class="slide" data-slide="11">
+            <div class="slide-content">
+                <div class="slide-tag q3">Q3 2025</div>
+                <h1 class="slide-title">Playwright <span class="highlight-blue">Presentation</span></h1>
+
+                <div class="images-row-stacked">
+                    <img src="playwright-presentation.png" alt="Playwright Presentation" class="stacked-image">
+                    <img src="playwright-presentation-2.png" alt="Playwright Presentation 2" class="stacked-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Payments E2E Setup -->
+        <section class="slide" data-slide="12">
+            <div class="slide-content">
+                <div class="slide-tag q3">Q3 2025</div>
+                <h1 class="slide-title">Payments <span class="highlight-blue">E2E Setup</span></h1>
+
+                <div class="image-single">
+                    <img src="payments-setup-e2e.png" alt="Payments E2E Setup">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Q3 Reality Check -->
+        <section class="slide" data-slide="13">
+            <div class="slide-content">
+                <div class="slide-tag q3">Q3 2025</div>
+                <h1 class="slide-title">The <span class="highlight">Reality</span></h1>
+                <p class="slide-subtitle">We didn't complete as many planned tasks as we hoped</p>
+
+                <div class="image-single">
+                    <img src="q3_planned-tasks.png" alt="Q3 Planned Tasks">
+                </div>
+
+                <div class="reality-note">
+                    <p>Heavy focus on manual QA for new AI features meant less time for planned automation work</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Q4 Question -->
+        <section class="slide" data-slide="14">
+            <div class="slide-content">
+                <h1 class="question-title">And <span class="highlight-green-alt">Q4</span>?</h1>
+            </div>
+        </section>
+
+        <!-- Slide 16: Q4 2025 Highlights -->
+        <section class="slide" data-slide="15">
+            <div class="slide-content">
+                <div class="slide-tag q4">Q4 2025</div>
+                <h1 class="slide-title">Q4 <span class="highlight-green-alt">Highlights</span></h1>
+
+                <div class="achievements-grid q4-grid">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎭</div>
+                        <h3>Mock Server</h3>
+                        <p>Setup for OpenAI mocks</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📊</div>
+                        <h3>Amplitude Testing</h3>
+                        <p>Event testing automation</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🧪</div>
+                        <h3>Heavy Manual QA</h3>
+                        <p>Edge-to-edge, Expo, Apollo</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">✈️</div>
+                        <h3>Eng Offsite</h3>
+                        <p>Team alignment sessions</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📚</div>
+                        <h3>AI Study Group</h3>
+                        <p>Decided to discontinue</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">⚠️</div>
+                        <h3>Task Completion</h3>
+                        <p>Lower than expected</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Mock Server Setup -->
+        <section class="slide" data-slide="16">
+            <div class="slide-content">
+                <div class="slide-tag q4">Q4 2025</div>
+                <h1 class="slide-title">Mock Server & <span class="highlight-green-alt">OpenAI Mocks</span></h1>
+
+                <div class="image-single">
+                    <img src="mock-server.png" alt="Mock Server Setup">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Amplitude Automation -->
+        <section class="slide" data-slide="17">
+            <div class="slide-content">
+                <div class="slide-tag q4">Q4 2025</div>
+                <h1 class="slide-title">Amplitude <span class="highlight-green-alt">Event Testing</span></h1>
+
+                <div class="image-single">
+                    <img src="amplitude-automation.png" alt="Amplitude Automation">
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Q4 Reality Check -->
+        <section class="slide" data-slide="18">
+            <div class="slide-content">
+                <div class="slide-tag q4">Q4 2025</div>
+                <h1 class="slide-title">The <span class="highlight">Reality</span></h1>
+
+                <div class="stat-comparison">
+                    <div class="stat-box warning">
+                        <span class="stat-number-box">~46%</span>
+                        <span class="stat-label-box">tasks completed</span>
+                    </div>
+                    <div class="stat-box neutral">
+                        <span class="stat-number-box">~61%</span>
+                        <span class="stat-label-box">completed + in progress</span>
+                    </div>
+                </div>
+
+                <div class="image-single" style="margin-top: 1rem;">
+                    <img src="q4-planned-tasks.png" alt="Q4 Planned Tasks">
+                </div>
+
+                <div class="reality-note">
+                    <p>Manual QA for major releases (Expo 54, Apollo) took priority over planned automation work</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 20: Q1 2026 Transition -->
+        <section class="slide planning-transition-slide" data-slide="19">
+            <div class="planning-transition-content">
+                <div class="planning-transition-badge">
+                    <span class="badge-line"></span>
+                    <span class="badge-text">Looking Ahead</span>
+                    <span class="badge-line"></span>
+                </div>
+                <h1 class="planning-transition-title">
+                    <span class="year-label">Q1</span>
+                    <span class="year-number">2026</span>
+                </h1>
+                <p class="planning-transition-subtitle">What are we focusing on?</p>
+            </div>
+        </section>
+
+        <!-- Slide 21: Q1 2026 Focus Areas -->
+        <section class="slide" data-slide="20">
+            <div class="slide-content">
+                <div class="slide-tag planning">Q1 2026</div>
+                <h1 class="slide-title">Our <span class="highlight">Focus</span></h1>
+
+                <div class="focus-grid">
+                    <div class="focus-card primary">
+                        <div class="focus-number">01</div>
+                        <div class="focus-icon">🤖</div>
+                        <h3>AI Agents</h3>
+                        <p>Build agents to help with releases, code reviews, and test planning</p>
+                    </div>
+                    <div class="focus-card">
+                        <div class="focus-number">02</div>
+                        <div class="focus-icon">✨</div>
+                        <h3>Hikari</h3>
+                        <p>Full team support for the company's biggest bet</p>
+                    </div>
+                    <div class="focus-card">
+                        <div class="focus-number">03</div>
+                        <div class="focus-icon">🧪</div>
+                        <h3>AI Features Automation</h3>
+                        <p>Automated tests for project generation, omnibar, and more</p>
+                    </div>
+                    <div class="focus-card">
+                        <div class="focus-number">04</div>
+                        <div class="focus-icon">🎭</div>
+                        <h3>Playwright Migration</h3>
+                        <p>Continue migrating tests from Cypress</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 22: Why AI Agents? -->
+        <section class="slide" data-slide="21">
+            <div class="slide-content">
+                <div class="slide-tag planning">AI Agents</div>
+                <h1 class="slide-title">Why <span class="highlight">AI Agents</span>?</h1>
+
+                <div class="pain-points-grid">
+                    <div class="pain-point-card">
+                        <div class="pain-icon">😤</div>
+                        <h3>Release notes are a mess</h3>
+                        <p>PRs in random order, duplicates, missing context. Nobody wants to write them manually.</p>
+                    </div>
+                    <div class="pain-point-card">
+                        <div class="pain-icon">🔄</div>
+                        <h3>Inconsistent code reviews</h3>
+                        <p>Best practices slip through. Naming conventions drift. Same feedback repeated on every PR.</p>
+                    </div>
+                    <div class="pain-point-card">
+                        <div class="pain-icon">📝</div>
+                        <h3>Test plans take forever</h3>
+                        <p>Context scattered across GitHub, Asana, and Qase. We rebuild the same plan over and over.</p>
+                    </div>
+                    <div class="pain-point-card">
+                        <div class="pain-icon">🐢</div>
+                        <h3>Migration is slow</h3>
+                        <p>Still moving tests from Cypress to Playwright. Manual conversion is tedious and error-prone.</p>
+                    </div>
+                </div>
+
+                <div class="solution-callout">
+                    <p>Let's automate the repetitive stuff so we can focus on what matters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 23: Agent Architecture Diagram -->
+        <section class="slide" data-slide="22">
+            <div class="slide-content">
+                <div class="slide-tag planning">AI Agents</div>
+                <h1 class="slide-title">The <span class="highlight">Agents</span></h1>
+
+                <div class="agents-diagram">
+                    <div class="diagram-hub">
+                        <div class="hub-icon">💬</div>
+                        <span>Slack / GitHub</span>
+                    </div>
+
+                    <div class="diagram-connections">
+                        <div class="connection-line"></div>
+                    </div>
+
+                    <div class="agents-grid-5">
+                        <div class="agent-box release">
+                            <div class="agent-box-icon">📢</div>
+                            <h4>Release Agent</h4>
+                            <p>Release notes, summaries, deploy notifications</p>
+                        </div>
+                        <div class="agent-box review">
+                            <div class="agent-box-icon">🔍</div>
+                            <h4>Code Review</h4>
+                            <p>PR reviews for Playwright best practices</p>
+                        </div>
+                        <div class="agent-box testing">
+                            <div class="agent-box-icon">📋</div>
+                            <h4>Test Planning</h4>
+                            <p>Test plans from PRs, Qase linking</p>
+                        </div>
+                        <div class="agent-box migration">
+                            <div class="agent-box-icon">🔄</div>
+                            <h4>Test Migration</h4>
+                            <p>Cypress → Playwright conversion</p>
+                        </div>
+                        <div class="agent-box automation">
+                            <div class="agent-box-icon">🤖</div>
+                            <h4>Playwright Auto</h4>
+                            <p>Help writing new Playwright tests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 24: Release Outcome Agent Detail -->
+        <section class="slide" data-slide="23">
+            <div class="slide-content">
+                <div class="slide-tag planning">Release Outcome Agent</div>
+                <h1 class="slide-title">📢 <span class="highlight">Release</span> Agent</h1>
+                <p class="slide-subtitle">Automates release communications via GitHub, Asana & Slack</p>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 900px;">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🔧</div>
+                        <h3>GitHub Action Improvements</h3>
+                        <p>Group PRs by label/area/author • Include PR links + summaries • Fix ordering & duplicates</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📝</div>
+                        <h3>Release Summarization</h3>
+                        <p><code>/qa release summarize &lt;PR&gt;</code><br>Overview • Notable changes • Known risks • Callouts needed</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📋</div>
+                        <h3>Asana Notifications</h3>
+                        <p>Triggers on "Ready to deploy" & "Completed" • Posts to #dev-release-mgmt • Detects introducing PR</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📊</div>
+                        <h3>Automation Digest</h3>
+                        <p><code>/qa release post-results</code><br>Suite name • Pass rate • Failures • Key failing areas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 25: Playwright Code Review Agent Detail -->
+        <section class="slide" data-slide="24">
+            <div class="slide-content">
+                <div class="slide-tag planning">Code Review Agent</div>
+                <h1 class="slide-title">🔍 <span class="highlight-blue">Code Review</span> Agent</h1>
+                <p class="slide-subtitle">Automated PR review for Playwright tests with deterministic, rule-based findings</p>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎭</div>
+                        <h3>Playwright Patterns</h3>
+                        <p>Test isolation • Fixtures usage • Auto-waiting vs manual • Flake prevention</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎯</div>
+                        <h3>Selector Strategy</h3>
+                        <p>Prefer <code>getByRole</code>, <code>getByTestId</code> • Flag brittle CSS/XPath</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📘</div>
+                        <h3>TypeScript & ESLint</h3>
+                        <p>Typing • Async patterns • No unsafe <code>any</code> • Promise handling</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📁</div>
+                        <h3>Naming Conventions</h3>
+                        <p>Tests: <code>feature.spec.ts</code><br>Pages: <code>Feature.page.ts</code></p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">⚙️</div>
+                        <h3>GitHub Action</h3>
+                        <p>Auto-triggers on <code>playwright/**</code> changes • Adds review on PR open</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📄</div>
+                        <h3>Deliverables</h3>
+                        <p><code>AGENT_RULES.md</code><br><code>CONVENTIONS.md</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 26: Test Migration Agent Detail -->
+        <section class="slide" data-slide="25">
+            <div class="slide-content">
+                <div class="slide-tag planning">Test Migration Agent</div>
+                <h1 class="slide-title">🔄 <span class="highlight-green">Migration</span> Agent</h1>
+                <p class="slide-subtitle">Cypress → Playwright conversion with fidelity and verification</p>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">✅</div>
+                        <h3>Fidelity First</h3>
+                        <p>Same assertions & flows • Same coverage • Predictable test name mapping</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🚫</div>
+                        <h3>No Cheating</h3>
+                        <p>Won't remove assertions • Won't reduce scope • Won't add arbitrary waits</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📋</div>
+                        <h3>Migration Manifest</h3>
+                        <p>Cypress spec → Playwright spec • Test counts • Migrated/skipped/blocked</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🔗</div>
+                        <h3>Reuses Rules</h3>
+                        <p>Same conventions as Code Review Agent • Consistent patterns</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🧪</div>
+                        <h3>Verification Mode</h3>
+                        <p>Execute migrated tests • Compare vs Cypress baseline • Flag behavioral drift</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📊</div>
+                        <h3>Traceability</h3>
+                        <p>Every Cypress test maps to Playwright • Full audit trail</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 27: Testing Agent Detail -->
+        <section class="slide" data-slide="26">
+            <div class="slide-content">
+                <div class="slide-tag planning">Testing Agent</div>
+                <h1 class="slide-title">📋 <span class="highlight-green">Testing</span> Agent</h1>
+                <p class="slide-subtitle">Auto-generate test plans from PR or Asana links with Qase integration</p>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 900px;">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🔗</div>
+                        <h3>Input Sources</h3>
+                        <p><strong>PR:</strong> title, description, labels, files changed<br><strong>Asana:</strong> title, subtasks, linked PRs, custom fields</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">📝</div>
+                        <h3>Test Plan Output</h3>
+                        <p>Summary • Risk areas • Manual checks • Automation coverage • Links to PR/Asana/Qase</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">🎯</div>
+                        <h3>Qase Integration</h3>
+                        <p>Find cases by ID, component tags, or keywords • Show "found cases" & "missing coverage"</p>
+                    </div>
+                    <div class="achievement-card">
+                        <div class="achievement-icon">💬</div>
+                        <h3>Slack Commands</h3>
+                        <p><code>/qa test plan &lt;link&gt;</code><br>Follow-up in thread • Export checklist for Asana</p>
+                    </div>
+                </div>
+
+                <div class="solution-callout" style="margin-top: 1.5rem;">
+                    <p>🔬 <strong>Investigation:</strong> Execute tests on web via Playwright in CI (feasibility TBD)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 28: Q1 2026 Tasks -->
+        <section class="slide" data-slide="27">
+            <div class="slide-content">
+                <div class="slide-tag planning">Q1 2026 Roadmap</div>
+                <h1 class="slide-title">What We're <span class="highlight">Building</span></h1>
+
+                <div class="roadmap-grid">
+                    <!-- Header Row -->
+                    <div class="roadmap-header"></div>
+                    <div class="roadmap-header">January 2026</div>
+                    <div class="roadmap-header">February 2026</div>
+                    <div class="roadmap-header">March 2026</div>
+
+                    <!-- Playwright Row -->
+                    <div class="roadmap-category playwright-cat">🎭 Playwright</div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> AI blocks generation</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Inline image gen</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Text generation</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Google sheets</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> OBS dashboard</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Migrate blocklyWorkspace</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Amplitude events</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Migrate rich text</a>
+                        <a href="#" class="task-link">Migrate advancedBlocks</a>
+                        <a href="#" class="task-link">Migrate anyComponentBlocks</a>
+                        <a href="#" class="task-link">Migrate colorBlocks</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link">Hikari automated tests - Part 1</a>
+                        <a href="#" class="task-link">Style AI tests</a>
+                        <a href="#" class="task-link">AI tokens tests</a>
+                        <a href="#" class="task-link">Icon component tests</a>
+                        <a href="#" class="task-link">Mobile web experience</a>
+                        <a href="#" class="task-link">Migrate blocks tests - Part 1</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link">AI project editor tests</a>
+                        <a href="#" class="task-link">Project generation tests</a>
+                        <a href="#" class="task-link">Upsell banners tests</a>
+                        <a href="#" class="task-link">Tests for recent bugs</a>
+                        <a href="#" class="task-link">Migrate blocks tests - Part 2</a>
+                    </div>
+
+                    <!-- Agents Row -->
+                    <div class="roadmap-category agents-cat">🤖 Agents</div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link"><span class="priority-goal">Goal</span> Code Review Agent</a>
+                        <a href="#" class="task-link"><span class="priority-goal">Goal</span> Test Migration Agent</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link"><span class="priority-high">High</span> Playwright Automation</a>
+                        <a href="#" class="task-link"><span class="priority-high">High</span> Release Agent</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link"><span class="priority-goal">Goal</span> Testing Agent</a>
+                    </div>
+
+                    <!-- QA/General Row -->
+                    <div class="roadmap-category qa-cat">📋 QA/General</div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Q1 Planning</a>
+                        <a href="#" class="task-link"><span class="sprint-tag">S1</span> Hikari - test plan</a>
+                        <a href="#" class="task-link">Hikari - test cases Part 1</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link">Hikari - Error tracking</a>
+                    </div>
+                    <div class="roadmap-cell">
+                        <a href="#" class="task-link">Hikari - test cases Part 2</a>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/document/d/1DnfcuqTie6rGIy4ykT8pB4Sj_Ec9haQL97aRINsWXVY/edit?tab=t.0" target="_blank" class="docs-link">
+                    📄 View Full Planning Document →
+                </a>
+            </div>
+        </section>
+
+        <!-- Slide 10: Thank You -->
+        <section class="slide" data-slide="9">
+            <div class="slide-content">
+                <div class="slide-tag">Thank You</div>
+                <h1 class="slide-title">Let's Make Q1 2026 <span class="highlight">Amazing</span></h1>
+                <p class="slide-subtitle">Together, we're building the future of QA at Thunkable</p>
+
+                <div class="stats-row" style="margin-top: 3rem;">
+                    <div class="stat-item">
+                        <div class="stat-value" style="font-size: 4rem;">🚀</div>
+                        <div class="stat-label">Innovation</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" style="font-size: 4rem;">🤝</div>
+                        <div class="stat-label">Collaboration</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" style="font-size: 4rem;">✨</div>
+                        <div class="stat-label">Quality</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 3rem; color: var(--text-muted); font-size: 1.1rem;">
+                    Questions? Let's discuss!
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="nav-arrow nav-prev disabled" id="prevBtn" aria-label="Previous slide">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+    </button>
+    <button class="nav-arrow nav-next" id="nextBtn" aria-label="Next slide">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">25</span>
+        </div>
+    </footer>
+
+    <script>
+        // Presentation Controller
+        class Presentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentIndex = 0;
+                this.totalSlides = this.slides.length;
+
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.currentSlideEl = document.getElementById('currentSlide');
+                this.totalSlidesEl = document.getElementById('totalSlides');
+                this.indicatorContainer = document.getElementById('slideIndicator');
+
+                this.init();
+            }
+
+            init() {
+                this.totalSlidesEl.textContent = this.totalSlides;
+                this.createIndicators();
+
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') this.prev();
+                    if (e.key === 'ArrowRight') this.next();
+                    if (e.key === 'Home') this.goTo(0);
+                    if (e.key === 'End') this.goTo(this.totalSlides - 1);
+                });
+
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, false);
+
+                document.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    this.handleSwipe(touchStartX, touchEndX);
+                }, false);
+
+                this.updateUI();
+            }
+
+            createIndicators() {
+                for (let i = 0; i < this.totalSlides; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = 'indicator-dot' + (i === 0 ? ' active' : '');
+                    dot.addEventListener('click', () => this.goTo(i));
+                    this.indicatorContainer.appendChild(dot);
+                }
+            }
+
+            handleSwipe(startX, endX) {
+                const threshold = 50;
+                const diff = startX - endX;
+
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0) {
+                        this.next();
+                    } else {
+                        this.prev();
+                    }
+                }
+            }
+
+            goTo(index) {
+                if (index < 0 || index >= this.totalSlides || index === this.currentIndex) return;
+
+                // Remove active from current slide
+                this.slides[this.currentIndex].classList.remove('active');
+
+                // Update index
+                this.currentIndex = index;
+
+                // Add active to new slide
+                this.slides[this.currentIndex].classList.add('active');
+
+                this.updateUI();
+            }
+
+            next() {
+                if (this.currentIndex < this.totalSlides - 1) {
+                    this.goTo(this.currentIndex + 1);
+                }
+            }
+
+            prev() {
+                if (this.currentIndex > 0) {
+                    this.goTo(this.currentIndex - 1);
+                }
+            }
+
+            updateUI() {
+                this.currentSlideEl.textContent = this.currentIndex + 1;
+                this.prevBtn.classList.toggle('disabled', this.currentIndex === 0);
+                this.nextBtn.classList.toggle('disabled', this.currentIndex === this.totalSlides - 1);
+
+                const dots = this.indicatorContainer.querySelectorAll('.indicator-dot');
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === this.currentIndex);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new Presentation();
+        });
+    </script>
+</body>
+</html>
