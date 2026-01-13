@@ -2166,10 +2166,203 @@
                 font-size: 0.65rem;
             }
         }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            max-width: 1100px;
+            max-height: 85vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(233, 78, 78, 0.1);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            width: 44px;
+            height: 44px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-close svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-secondary);
+        }
+
+        .modal-close:hover svg {
+            color: white;
+        }
+
+        .modal-content {
+            padding: 2.5rem;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-icon {
+            font-size: 2.5rem;
+        }
+
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .modal-body h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.75rem;
+            font-weight: 600;
+        }
+
+        .modal-body ul {
+            margin: 0.5rem 0;
+            padding-left: 1.25rem;
+        }
+
+        .modal-body li {
+            margin: 0.4rem 0;
+        }
+
+        .modal-body strong {
+            color: var(--primary-light);
+        }
+
+        .modal-images {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-images img {
+            flex: 1;
+            min-width: 300px;
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .modal-single-image img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        /* Clickable achievement cards */
+        .achievement-card.clickable {
+            cursor: pointer;
+        }
+
+        .achievement-card.clickable:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(78, 205, 196, 0.2), 0 0 30px rgba(78, 205, 196, 0.1);
+        }
+
+        .achievement-card.clickable::after {
+            content: '→';
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .achievement-card.clickable:hover::after {
+            opacity: 1;
+            color: var(--accent);
+        }
     </style>
 </head>
 <body>
     <div class="bg-gradient"></div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <button class="modal-close" id="modalClose">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="modal-content" id="modalContent">
+                <!-- Modal content will be injected here -->
+            </div>
+        </div>
+    </div>
 
     <!-- Header -->
     <header class="header">
@@ -2274,33 +2467,33 @@
                 <div class="slide-tag q2">Q2 2025</div>
                 <h1 class="slide-title">Q2 <span class="highlight-green">Highlights</span></h1>
 
-                <div class="achievements-grid">
-                    <div class="achievement-card">
+                <div class="achievements-grid q2-grid">
+                    <div class="achievement-card clickable" data-modal="ai-study-group-q2">
                         <div class="achievement-icon">🤖</div>
                         <h3>AI Study Group</h3>
                         <p>Team-led presentations</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="early-feedback">
                         <div class="achievement-icon">💬</div>
                         <h3>Early Feedback</h3>
                         <p>Shared before task completion</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="bug-reviews">
                         <div class="achievement-icon">🐛</div>
                         <h3>Bug Reviews</h3>
                         <p>More detailed data in meetings</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="few-critical-bugs">
                         <div class="achievement-icon">🛡️</div>
                         <h3>Few Critical Bugs</h3>
                         <p>In production</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="positive-feedback">
                         <div class="achievement-icon">🤝</div>
                         <h3>Positive Feedback</h3>
                         <p>From team leads planning</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="goals-reviewed">
                         <div class="achievement-icon">🎯</div>
                         <h3>Goals Reviewed</h3>
                         <p>Aligned with company direction</p>
@@ -2339,32 +2532,32 @@
                 <h1 class="slide-title">Q3 <span class="highlight-blue">Highlights</span></h1>
 
                 <div class="achievements-grid q3-grid">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="playwright-migration">
                         <div class="achievement-icon">🎭</div>
                         <h3>Playwright Migration</h3>
                         <p>Decided to migrate our test suite</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="team-presentation">
                         <div class="achievement-icon">📊</div>
                         <h3>Team Presentation</h3>
                         <p>Shared Playwright knowledge with team</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="payments-automation">
                         <div class="achievement-icon">💳</div>
                         <h3>Payments Automation</h3>
                         <p>E2E test setup for payments</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="heavy-manual-qa">
                         <div class="achievement-icon">🧪</div>
                         <h3>Heavy Manual QA</h3>
                         <p>AI features, Expo, DB, packaging</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="ai-features-testing">
                         <div class="achievement-icon">🤖</div>
                         <h3>AI Features Testing</h3>
                         <p>Project gen, omnibar, and more</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="pushed-back">
                         <div class="achievement-icon">🛑</div>
                         <h3>Pushed Back</h3>
                         <p>Thunkable DB scope concerns</p>
@@ -2429,32 +2622,32 @@
                 <h1 class="slide-title">Q4 <span class="highlight-green-alt">Highlights</span></h1>
 
                 <div class="achievements-grid q4-grid">
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="mock-server">
                         <div class="achievement-icon">🎭</div>
                         <h3>Mock Server</h3>
                         <p>Setup for OpenAI mocks</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="amplitude-testing">
                         <div class="achievement-icon">📊</div>
                         <h3>Amplitude Testing</h3>
                         <p>Event testing automation</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="heavy-manual-qa-q4">
                         <div class="achievement-icon">🧪</div>
                         <h3>Heavy Manual QA</h3>
                         <p>Edge-to-edge, Expo, Apollo</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="eng-offsite">
                         <div class="achievement-icon">✈️</div>
                         <h3>Eng Offsite</h3>
                         <p>Team alignment sessions</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="ai-study-group">
                         <div class="achievement-icon">📚</div>
                         <h3>AI Study Group</h3>
                         <p>Decided to discontinue</p>
                     </div>
-                    <div class="achievement-card">
+                    <div class="achievement-card clickable" data-modal="task-completion">
                         <div class="achievement-icon">⚠️</div>
                         <h3>Task Completion</h3>
                         <p>Lower than expected</p>
@@ -3036,6 +3229,400 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             new Presentation();
+        });
+
+        // Modal Content Definitions
+        const modalContent = {
+            // Q2 Modals
+            'ai-study-group-q2': {
+                icon: '🤖',
+                title: 'AI Study Group',
+                subtitle: 'Team-led presentations on AI topics',
+                body: `
+                    <h4>What Was It?</h4>
+                    <p>A weekly team initiative where members took turns presenting AI-related topics to share knowledge and explore new technologies.</p>
+                    <h4>Topics Covered</h4>
+                    <ul>
+                        <li>Introduction to Large Language Models (LLMs)</li>
+                        <li>Prompt engineering best practices</li>
+                        <li>AI tools for testing automation</li>
+                        <li>Building AI agents with LangChain</li>
+                        <li>AI-powered code review tools</li>
+                    </ul>
+                    <h4>Impact</h4>
+                    <p>This initiative laid the groundwork for our current AI agent projects and helped the team build foundational AI knowledge.</p>
+                `
+            },
+            'early-feedback': {
+                icon: '💬',
+                title: 'Early Feedback',
+                subtitle: 'Sharing feedback before task completion',
+                body: `
+                    <h4>Process Improvement</h4>
+                    <p>We implemented a practice of sharing QA feedback early in the development cycle, before tasks are marked complete.</p>
+                    <h4>Benefits</h4>
+                    <ul>
+                        <li><strong>Faster Fixes:</strong> Issues caught while context is fresh</li>
+                        <li><strong>Better Collaboration:</strong> More dialogue between QA and devs</li>
+                        <li><strong>Reduced Rework:</strong> Less back-and-forth after "completion"</li>
+                        <li><strong>Improved Quality:</strong> Higher standard for done</li>
+                    </ul>
+                    <h4>How It Works</h4>
+                    <p>QA reviews PRs and shares initial feedback in the PR thread before formal testing begins, allowing developers to address issues proactively.</p>
+                `
+            },
+            'bug-reviews': {
+                icon: '🐛',
+                title: 'Bug Reviews',
+                subtitle: 'More detailed data in meetings',
+                body: `
+                    <h4>Enhanced Bug Review Process</h4>
+                    <p>We improved our bug review meetings with more comprehensive data and better organization.</p>
+                    <h4>What Changed</h4>
+                    <ul>
+                        <li><strong>Severity Distribution:</strong> Clear breakdown by priority</li>
+                        <li><strong>Age Analysis:</strong> Tracking how long bugs remain open</li>
+                        <li><strong>Area Mapping:</strong> Identifying problem hotspots</li>
+                        <li><strong>Trend Charts:</strong> Week-over-week comparisons</li>
+                    </ul>
+                    <h4>Outcome</h4>
+                    <p>More actionable meetings with clear priorities and better visibility into bug trends.</p>
+                `
+            },
+            'few-critical-bugs': {
+                icon: '🛡️',
+                title: 'Few Critical Bugs',
+                subtitle: 'Minimal critical issues in production',
+                body: `
+                    <h4>Quality Achievement</h4>
+                    <p>Q2 saw significantly fewer critical bugs reaching production compared to previous quarters.</p>
+                    <h4>Contributing Factors</h4>
+                    <ul>
+                        <li>Early feedback process catching issues earlier</li>
+                        <li>Improved test coverage in critical areas</li>
+                        <li>Better communication between QA and development</li>
+                        <li>More thorough code review practices</li>
+                    </ul>
+                    <h4>Key Metric</h4>
+                    <p>Critical production bugs reduced by significant margin compared to Q1, demonstrating the effectiveness of our process improvements.</p>
+                `
+            },
+            'positive-feedback': {
+                icon: '🤝',
+                title: 'Positive Feedback',
+                subtitle: 'Recognition from team leads',
+                body: `
+                    <h4>Team Recognition</h4>
+                    <p>Received positive feedback from team leads and stakeholders on QA team performance and planning improvements.</p>
+                    <h4>Highlighted Areas</h4>
+                    <ul>
+                        <li><strong>Proactive Communication:</strong> Better status updates and blockers reporting</li>
+                        <li><strong>Planning Quality:</strong> More realistic estimates and roadmaps</li>
+                        <li><strong>Collaboration:</strong> Improved cross-team coordination</li>
+                        <li><strong>Process Documentation:</strong> Clearer testing guidelines</li>
+                    </ul>
+                    <h4>Moving Forward</h4>
+                    <p>This feedback reinforced our direction and gave confidence in our approach to QA modernization.</p>
+                `
+            },
+            'goals-reviewed': {
+                icon: '🎯',
+                title: 'Goals Reviewed',
+                subtitle: 'Aligned with company direction',
+                body: `
+                    <h4>Mid-Year Goal Review</h4>
+                    <p>Conducted comprehensive review of QA goals to ensure alignment with company objectives.</p>
+                    <h4>Key Adjustments</h4>
+                    <ul>
+                        <li>Prioritized Playwright migration based on team needs</li>
+                        <li>Added AI features testing to accommodate new product direction</li>
+                        <li>Adjusted automation targets based on resource reality</li>
+                        <li>Aligned testing priorities with product roadmap</li>
+                    </ul>
+                    <h4>Result</h4>
+                    <p>Goals are now better aligned with what the company needs, with clearer priorities and more achievable targets.</p>
+                `
+            },
+
+            // Q3 Modals
+            'playwright-migration': {
+                icon: '🎭',
+                title: 'Playwright Migration',
+                subtitle: 'Why we decided to migrate from Cypress to Playwright',
+                body: `
+                    <h4>Why Migrate to Playwright?</h4>
+                    <ul>
+                        <li><strong>Parallelization:</strong> Native parallel execution across workers (faster execution on same runner)</li>
+                        <li><strong>Cost:</strong> Fewer runners needed; Cypress tests often crash or run out of memory</li>
+                        <li><strong>Stability & Reliability:</strong> Cypress crashes locally and on CI (memory issues), slower test starts</li>
+                        <li><strong>Native iframe Support:</strong> Cypress uses outdated plugin with no timeout support; Playwright handles iframes natively</li>
+                        <li><strong>Trends & Ecosystem:</strong> Playwright is now more downloaded than Cypress on npm, backed by Microsoft</li>
+                    </ul>
+                    <div class="modal-images">
+                        <img src="playwright-presentation.png" alt="Playwright Presentation">
+                        <img src="playwright-presentation-2.png" alt="Why Migrate">
+                    </div>
+                `
+            },
+            'team-presentation': {
+                icon: '📊',
+                title: 'Team Presentation',
+                subtitle: 'Shared Playwright knowledge with the team',
+                body: `
+                    <h4>Presentation Highlights</h4>
+                    <ul>
+                        <li>Covered Playwright fundamentals and best practices</li>
+                        <li>Compared Cypress vs Playwright feature-by-feature</li>
+                        <li>Demonstrated migration strategy and tooling</li>
+                        <li>Discussed timeline and phased approach</li>
+                    </ul>
+                    <div class="modal-images">
+                        <img src="playwright-presentation.png" alt="Playwright Presentation">
+                        <img src="playwright-presentation-2.png" alt="Migration Strategy">
+                    </div>
+                `
+            },
+            'payments-automation': {
+                icon: '💳',
+                title: 'Payments Automation',
+                subtitle: 'E2E test setup for payments flow',
+                body: `
+                    <h4>What We Built</h4>
+                    <ul>
+                        <li>End-to-end payment flow automation</li>
+                        <li>Stripe test mode integration</li>
+                        <li>Subscription and one-time payment scenarios</li>
+                        <li>Error handling and edge case coverage</li>
+                    </ul>
+                    <div class="modal-single-image">
+                        <img src="payments-setup-e2e.png" alt="Payments E2E Setup">
+                    </div>
+                `
+            },
+            'heavy-manual-qa': {
+                icon: '🧪',
+                title: 'Heavy Manual QA',
+                subtitle: 'Extensive testing of AI features, Expo, DB, and packaging',
+                body: `
+                    <h4>Areas Covered</h4>
+                    <ul>
+                        <li><strong>AI Features:</strong> Project generation, omnibar, style AI</li>
+                        <li><strong>Expo Updates:</strong> Major version migration testing</li>
+                        <li><strong>Database:</strong> Thunkable DB functionality and edge cases</li>
+                        <li><strong>Packaging:</strong> App export and build verification</li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">This heavy manual QA load impacted our ability to complete planned automation tasks.</p>
+                `
+            },
+            'ai-features-testing': {
+                icon: '🤖',
+                title: 'AI Features Testing',
+                subtitle: 'Testing project generation, omnibar, and more',
+                body: `
+                    <h4>AI Features Tested</h4>
+                    <ul>
+                        <li><strong>Project Generation:</strong> AI-powered app creation from prompts</li>
+                        <li><strong>Omnibar:</strong> AI assistant integration and commands</li>
+                        <li><strong>Style AI:</strong> Automated styling suggestions</li>
+                        <li><strong>Block Generation:</strong> AI-generated logic blocks</li>
+                    </ul>
+                    <h4>Challenges</h4>
+                    <ul>
+                        <li>Non-deterministic outputs require flexible assertions</li>
+                        <li>Long generation times impact test duration</li>
+                        <li>Need for mock server to ensure consistent results</li>
+                    </ul>
+                `
+            },
+            'pushed-back': {
+                icon: '🛑',
+                title: 'Pushed Back',
+                subtitle: 'Thunkable DB scope concerns raised',
+                body: `
+                    <h4>What Happened</h4>
+                    <p>We raised concerns about the scope and complexity of Thunkable DB features:</p>
+                    <ul>
+                        <li>Feature scope was larger than initially estimated</li>
+                        <li>QA coverage requirements were extensive</li>
+                        <li>Timeline pressure vs quality trade-offs</li>
+                        <li>Successfully advocated for phased release approach</li>
+                    </ul>
+                    <h4>Outcome</h4>
+                    <p>The team agreed to a more measured rollout, allowing proper QA coverage without compromising quality.</p>
+                `
+            },
+
+            // Q4 Modals
+            'mock-server': {
+                icon: '🎭',
+                title: 'Mock Server Setup',
+                subtitle: 'OpenAI mocks for consistent AI testing',
+                body: `
+                    <h4>Why Mock Server?</h4>
+                    <ul>
+                        <li><strong>Consistency:</strong> Deterministic responses for reliable tests</li>
+                        <li><strong>Speed:</strong> No API latency, faster test execution</li>
+                        <li><strong>Cost:</strong> No API charges during test runs</li>
+                        <li><strong>Offline:</strong> Tests work without internet</li>
+                    </ul>
+                    <div class="modal-single-image">
+                        <img src="mock-server.png" alt="Mock Server Setup">
+                    </div>
+                `
+            },
+            'amplitude-testing': {
+                icon: '📊',
+                title: 'Amplitude Testing',
+                subtitle: 'Event testing automation',
+                body: `
+                    <h4>What We Built</h4>
+                    <ul>
+                        <li>Automated verification of Amplitude events</li>
+                        <li>Event property validation</li>
+                        <li>Coverage tracking for analytics events</li>
+                        <li>Integration with Playwright test suite</li>
+                    </ul>
+                    <div class="modal-single-image">
+                        <img src="amplitude-automation.png" alt="Amplitude Automation">
+                    </div>
+                `
+            },
+            'heavy-manual-qa-q4': {
+                icon: '🧪',
+                title: 'Heavy Manual QA (Q4)',
+                subtitle: 'Edge-to-edge, Expo 54, Apollo migration',
+                body: `
+                    <h4>Major Testing Efforts</h4>
+                    <ul>
+                        <li><strong>Edge-to-Edge:</strong> Full app flow testing</li>
+                        <li><strong>Expo 54:</strong> Major framework upgrade testing</li>
+                        <li><strong>Apollo Migration:</strong> GraphQL client changes</li>
+                    </ul>
+                    <p style="margin-top: 1rem; color: var(--text-muted);">These major releases required significant manual QA effort, impacting automation progress.</p>
+                `
+            },
+            'eng-offsite': {
+                icon: '✈️',
+                title: 'Engineering Offsite',
+                subtitle: 'Team alignment and planning sessions',
+                body: `
+                    <h4>Offsite Highlights</h4>
+                    <ul>
+                        <li>Team building and collaboration</li>
+                        <li>2026 planning discussions</li>
+                        <li>Cross-team alignment on priorities</li>
+                        <li>QA roadmap presentation</li>
+                    </ul>
+                `
+            },
+            'ai-study-group': {
+                icon: '📚',
+                title: 'AI Study Group',
+                subtitle: 'Decision to discontinue',
+                body: `
+                    <h4>What Was It?</h4>
+                    <p>Team-led presentations on AI topics, running since Q2.</p>
+                    <h4>Why Discontinue?</h4>
+                    <ul>
+                        <li>Time constraints with heavy workload</li>
+                        <li>Focus needed on core QA responsibilities</li>
+                        <li>AI knowledge now being applied directly in agent work</li>
+                    </ul>
+                    <h4>Moving Forward</h4>
+                    <p>AI learning will be embedded in our day-to-day work building QA agents.</p>
+                `
+            },
+            'task-completion': {
+                icon: '⚠️',
+                title: 'Task Completion',
+                subtitle: 'Lower than expected in Q4',
+                body: `
+                    <h4>The Numbers</h4>
+                    <ul>
+                        <li><strong>~46%</strong> of planned tasks completed</li>
+                        <li><strong>~61%</strong> completed + in progress</li>
+                    </ul>
+                    <h4>Why?</h4>
+                    <ul>
+                        <li>Heavy manual QA for Expo 54 and Apollo migrations</li>
+                        <li>AI features required extensive exploratory testing</li>
+                        <li>Engineering offsite time</li>
+                    </ul>
+                    <h4>Lesson Learned</h4>
+                    <p>Need better buffer for unplanned work in quarterly planning.</p>
+                `
+            }
+        };
+
+        // Modal Controller
+        class ModalController {
+            constructor() {
+                this.overlay = document.getElementById('modalOverlay');
+                this.content = document.getElementById('modalContent');
+                this.closeBtn = document.getElementById('modalClose');
+                this.init();
+            }
+
+            init() {
+                // Close button
+                this.closeBtn.addEventListener('click', () => this.close());
+
+                // Click outside to close
+                this.overlay.addEventListener('click', (e) => {
+                    if (e.target === this.overlay) this.close();
+                });
+
+                // Escape key to close
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.overlay.classList.contains('active')) {
+                        this.close();
+                    }
+                });
+
+                // Add click handlers to all clickable cards
+                document.querySelectorAll('.achievement-card.clickable').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const modalId = card.dataset.modal;
+                        if (modalId && modalContent[modalId]) {
+                            this.open(modalId);
+                        }
+                    });
+                });
+            }
+
+            open(modalId) {
+                const data = modalContent[modalId];
+                if (!data) return;
+
+                this.content.innerHTML = `
+                    <div class="modal-header">
+                        <span class="modal-icon">${data.icon}</span>
+                        <h2 class="modal-title">${data.title}</h2>
+                    </div>
+                    <p class="modal-subtitle">${data.subtitle}</p>
+                    <div class="modal-body">${data.body}</div>
+                `;
+
+                this.overlay.style.display = 'flex';
+                // Trigger reflow for animation
+                this.overlay.offsetHeight;
+                this.overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            close() {
+                this.overlay.classList.remove('active');
+                setTimeout(() => {
+                    this.overlay.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 300);
+            }
+        }
+
+        // Initialize modal controller
+        document.addEventListener('DOMContentLoaded', () => {
+            new ModalController();
         });
     </script>
 </body>
