@@ -160,7 +160,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 6rem 4rem 3rem;
+            padding: 4rem 4rem 2rem;
             overflow-y: auto;
         }
 
@@ -1190,6 +1190,7 @@
             color: var(--text-primary);
             max-width: 900px;
             text-align: center;
+            margin-top: 2rem;
         }
 
         .question-title .highlight {
@@ -1956,6 +1957,10 @@
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
         }
 
+        .agent-box.clickable {
+            cursor: pointer;
+        }
+
         .agent-box.release { border-color: rgba(233, 78, 78, 0.3); }
         .agent-box.release:hover { box-shadow: 0 15px 30px rgba(233, 78, 78, 0.2); }
 
@@ -2318,6 +2323,75 @@
             border-radius: 12px;
             border: 1px solid var(--border);
             margin-top: 1rem;
+        }
+
+        /* Modal features grid for agents */
+        .modal-features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .modal-feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: left;
+        }
+
+        .modal-feature-card .modal-feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-feature-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-feature-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .modal-feature-card ul li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 0.25rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .modal-feature-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .modal-feature-card code {
+            background: var(--surface-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .modal-features-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Clickable achievement cards */
@@ -2810,27 +2884,27 @@
                     </div>
 
                     <div class="agents-grid-5">
-                        <div class="agent-box release">
+                        <div class="agent-box release clickable" data-modal="agent-release">
                             <div class="agent-box-icon">📢</div>
                             <h4>Release Agent</h4>
                             <p>Release notes, summaries, deploy notifications</p>
                         </div>
-                        <div class="agent-box review">
+                        <div class="agent-box review clickable" data-modal="agent-code-review">
                             <div class="agent-box-icon">🔍</div>
                             <h4>Code Review</h4>
                             <p>PR reviews for Playwright best practices</p>
                         </div>
-                        <div class="agent-box testing">
+                        <div class="agent-box testing clickable" data-modal="agent-test-planning">
                             <div class="agent-box-icon">📋</div>
                             <h4>Test Planning</h4>
                             <p>Test plans from PRs, Qase linking</p>
                         </div>
-                        <div class="agent-box migration">
+                        <div class="agent-box migration clickable" data-modal="agent-migration">
                             <div class="agent-box-icon">🔄</div>
                             <h4>Test Migration</h4>
                             <p>Cypress → Playwright conversion</p>
                         </div>
-                        <div class="agent-box automation">
+                        <div class="agent-box automation clickable" data-modal="agent-playwright-auto">
                             <div class="agent-box-icon">🤖</div>
                             <h4>Playwright Auto</h4>
                             <p>Help writing new Playwright tests</p>
@@ -3555,6 +3629,256 @@
                     </ul>
                     <h4>Lesson Learned</h4>
                     <p>Need better buffer for unplanned work in quarterly planning.</p>
+                `
+            },
+
+            // Agent Modals
+            'agent-release': {
+                icon: '📢',
+                title: 'Release Agent',
+                subtitle: 'Automates release communications via GitHub, Asana & Slack',
+                body: `
+                    <div class="modal-features-grid">
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🔧</div>
+                            <h4>GitHub Action Improvements</h4>
+                            <ul>
+                                <li>Group PRs by label, area, or author</li>
+                                <li>Include PR links with titles and summaries</li>
+                                <li>Remove duplicates automatically</li>
+                                <li>Consistent formatting for readability</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📝</div>
+                            <h4>Release Summarization</h4>
+                            <p><code>/qa release summarize &lt;PR&gt;</code></p>
+                            <ul>
+                                <li>One paragraph overview</li>
+                                <li>Notable changes bullet list</li>
+                                <li>Risk areas identification</li>
+                                <li>Teams to notify</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📋</div>
+                            <h4>Asana Notifications</h4>
+                            <ul>
+                                <li>Triggers on "Ready to Deploy" & "Completed"</li>
+                                <li>Posts to #dev-release-mgmt</li>
+                                <li>Detects introducing PR for issues</li>
+                                <li>Apps Published notifications</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📊</div>
+                            <h4>Automation Digest</h4>
+                            <p><code>/qa release post-results</code></p>
+                            <ul>
+                                <li>Suite name & pass rate</li>
+                                <li>Total/Passed/Failed breakdown</li>
+                                <li>Key failing areas grouped</li>
+                                <li>Direct links to results</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            'agent-code-review': {
+                icon: '🔍',
+                title: 'Code Review Agent',
+                subtitle: 'Automated PR review for Playwright tests with rule-based findings',
+                body: `
+                    <div class="modal-features-grid">
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🎭</div>
+                            <h4>Playwright Patterns</h4>
+                            <ul>
+                                <li>Test isolation enforcement</li>
+                                <li>Fixtures usage validation</li>
+                                <li>Auto-waiting over manual waits</li>
+                                <li>Flake prevention checks</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🎯</div>
+                            <h4>Selector Strategy</h4>
+                            <ul>
+                                <li>Prefer <code>getByRole()</code></li>
+                                <li>Prefer <code>getByTestId()</code></li>
+                                <li>Flag brittle CSS selectors</li>
+                                <li>Avoid XPath expressions</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📘</div>
+                            <h4>TypeScript & ESLint</h4>
+                            <ul>
+                                <li>Proper typing (no unsafe any)</li>
+                                <li>Correct async/await patterns</li>
+                                <li>Promise handling</li>
+                                <li>Consistent imports</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📁</div>
+                            <h4>Naming Conventions</h4>
+                            <ul>
+                                <li>Tests: <code>feature.type.spec.ts</code></li>
+                                <li>Pages: <code>FeaturePage.ts</code></li>
+                                <li>Auto GitHub Action trigger</li>
+                                <li>Line-specific PR comments</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.5rem; color: var(--text-muted); text-align: center;"><strong>Deliverables:</strong> AGENT_RULES.md & CONVENTIONS.md</p>
+                `
+            },
+            'agent-test-planning': {
+                icon: '📋',
+                title: 'Test Planning Agent',
+                subtitle: 'Generates actionable test plans with Qase integration',
+                body: `
+                    <div class="modal-features-grid">
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🔗</div>
+                            <h4>Input Sources</h4>
+                            <ul>
+                                <li>PR URL (title, description, files)</li>
+                                <li>Asana task link</li>
+                                <li>Labels and custom fields</li>
+                                <li>Impacted areas detection</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📝</div>
+                            <h4>Test Plan Output</h4>
+                            <ul>
+                                <li>Summary of change</li>
+                                <li>Risk areas with levels</li>
+                                <li>Manual check suggestions</li>
+                                <li>Existing automation coverage</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🔍</div>
+                            <h4>Qase Integration</h4>
+                            <ul>
+                                <li>Find relevant test cases</li>
+                                <li>Map by component tags</li>
+                                <li>Keyword search matching</li>
+                                <li>Missing coverage suggestions</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">💬</div>
+                            <h4>Slack Commands</h4>
+                            <ul>
+                                <li><code>/qa test plan &lt;URL&gt;</code></li>
+                                <li>Thread follow-ups</li>
+                                <li>Export as Asana checklist</li>
+                                <li>Expand on specific areas</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            'agent-migration': {
+                icon: '🔄',
+                title: 'Test Migration Agent',
+                subtitle: 'Cypress → Playwright conversion with fidelity and verification',
+                body: `
+                    <div class="modal-features-grid">
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">✅</div>
+                            <h4>Fidelity First</h4>
+                            <ul>
+                                <li>Same assertions & flows</li>
+                                <li>Same test coverage</li>
+                                <li>Predictable test name mapping</li>
+                                <li>Behavior preservation</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🚫</div>
+                            <h4>No Cheating</h4>
+                            <ul>
+                                <li>Won't remove assertions</li>
+                                <li>Won't reduce scope</li>
+                                <li>Won't add arbitrary waits</li>
+                                <li>Won't skip flaky tests</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📋</div>
+                            <h4>Migration Manifest</h4>
+                            <ul>
+                                <li>Cypress spec → Playwright spec</li>
+                                <li>Test count tracking</li>
+                                <li>Migrated/skipped/blocked status</li>
+                                <li>Progress reporting</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🔍</div>
+                            <h4>Verification</h4>
+                            <ul>
+                                <li>Side-by-side comparison</li>
+                                <li>Coverage validation</li>
+                                <li>Assertion matching</li>
+                                <li>Manual review flags</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            'agent-playwright-auto': {
+                icon: '🤖',
+                title: 'Playwright Auto Agent',
+                subtitle: 'AI-assisted test writing for new Playwright tests',
+                body: `
+                    <div class="modal-features-grid">
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">📝</div>
+                            <h4>Test Generation</h4>
+                            <ul>
+                                <li>Generate tests from requirements</li>
+                                <li>Follow project conventions</li>
+                                <li>Use proper selectors</li>
+                                <li>Apply best practices</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🎯</div>
+                            <h4>Pattern Recognition</h4>
+                            <ul>
+                                <li>Learn from existing tests</li>
+                                <li>Match project style</li>
+                                <li>Consistent structure</li>
+                                <li>Reuse page objects</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">🔧</div>
+                            <h4>Code Quality</h4>
+                            <ul>
+                                <li>TypeScript compliance</li>
+                                <li>ESLint rules</li>
+                                <li>Proper async handling</li>
+                                <li>Clean selectors</li>
+                            </ul>
+                        </div>
+                        <div class="modal-feature-card">
+                            <div class="modal-feature-icon">💡</div>
+                            <h4>Integration</h4>
+                            <ul>
+                                <li>Works with Code Review Agent</li>
+                                <li>Validates against rules</li>
+                                <li>Suggests improvements</li>
+                                <li>Iterative refinement</li>
+                            </ul>
+                        </div>
+                    </div>
                 `
             }
         };
