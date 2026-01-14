@@ -168,6 +168,139 @@
             display: flex;
         }
 
+        /* Slide transition animations - Ultra Premium 3D Effects */
+        .slide {
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+
+        .slide.slide-in-right {
+            animation: slideInFromRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.slide-in-left {
+            animation: slideInFromLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .slide.slide-out-left {
+            animation: slideOutToLeft 0.5s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+
+        .slide.slide-out-right {
+            animation: slideOutToRight 0.5s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(150px) translateZ(-200px) scale(0.7) rotateY(-15deg);
+                filter: blur(15px) brightness(1.5);
+            }
+            50% {
+                filter: blur(5px) brightness(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateZ(0) scale(1) rotateY(0deg);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-150px) translateZ(-200px) scale(0.7) rotateY(15deg);
+                filter: blur(15px) brightness(1.5);
+            }
+            50% {
+                filter: blur(5px) brightness(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateZ(0) scale(1) rotateY(0deg);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        @keyframes slideOutToLeft {
+            0% {
+                opacity: 1;
+                transform: translateX(0) translateZ(0) scale(1) rotateY(0deg);
+                filter: blur(0) brightness(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-100px) translateZ(-150px) scale(0.8) rotateY(10deg);
+                filter: blur(12px) brightness(0.7);
+            }
+        }
+
+        @keyframes slideOutToRight {
+            0% {
+                opacity: 1;
+                transform: translateX(0) translateZ(0) scale(1) rotateY(0deg);
+                filter: blur(0) brightness(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100px) translateZ(-150px) scale(0.8) rotateY(-10deg);
+                filter: blur(12px) brightness(0.7);
+            }
+        }
+
+        /* Content stagger animation for slide elements */
+        .slide.slide-in-right .slide-tag,
+        .slide.slide-in-left .slide-tag {
+            animation: contentFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .slide.slide-in-right .slide-title,
+        .slide.slide-in-left .slide-title {
+            animation: contentFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .slide.slide-in-right .slide-description,
+        .slide.slide-in-left .slide-description {
+            animation: contentFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        @keyframes contentFadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Question-only slides use absolute centering for true visual center */
+        .slide.question-slide .slide-content {
+            position: absolute;
+            top: calc(50% + 35px);
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 0 4rem;
+        }
+
+        /* Larger text for question slides - optimized for screen sharing */
+        .slide.question-slide .slide-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+        }
+
+        .slide.question-slide .slide-subtitle,
+        .slide.question-slide .slide-description {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            line-height: 1.5;
+        }
+
         /* Slide content */
         .slide-content {
             max-width: 1200px;
@@ -197,7 +330,7 @@
 
         .slide-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 700;
             line-height: 1.1;
             margin-bottom: 1rem;
@@ -219,9 +352,9 @@
         }
 
         .slide-subtitle {
-            font-size: 1.25rem;
+            font-size: clamp(1.25rem, 2.5vw, 1.6rem);
             color: var(--text-secondary);
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto 2rem;
             line-height: 1.6;
         }
@@ -241,12 +374,34 @@
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1.25rem;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+            transition: left 0.5s ease;
         }
 
         .highlight-card:hover {
-            border-color: var(--border-light);
+            border-color: var(--primary);
             background: var(--surface-light);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(233, 78, 78, 0.15),
+                0 0 20px rgba(233, 78, 78, 0.1);
+        }
+
+        .highlight-card:hover::after {
+            left: 100%;
         }
 
         .highlight-card .icon {
@@ -285,6 +440,11 @@
 
         .stat-item {
             text-align: center;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-item:hover {
+            transform: scale(1.08);
         }
 
         .stat-value {
@@ -292,6 +452,11 @@
             font-size: 3rem;
             font-weight: 700;
             color: var(--text-primary);
+            transition: text-shadow 0.3s ease;
+        }
+
+        .stat-item:hover .stat-value {
+            text-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
         }
 
         .stat-label {
@@ -353,6 +518,12 @@
             margin: 2rem auto;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             display: block;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .slide-image:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 35px 70px -12px rgba(0, 0, 0, 0.6);
         }
 
         /* Table */
@@ -801,36 +972,66 @@
         /* Animations */
         @keyframes fadeInUp {
             from {
+                opacity: 0;
                 transform: translateY(30px);
             }
             to {
+                opacity: 1;
                 transform: translateY(0);
+            }
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroScaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
             }
         }
 
         @keyframes slideInLeft {
             from {
+                opacity: 0;
                 transform: translateX(-60px);
             }
             to {
+                opacity: 1;
                 transform: translateX(0);
             }
         }
 
         @keyframes slideInRight {
             from {
+                opacity: 0;
                 transform: translateX(60px);
             }
             to {
+                opacity: 1;
                 transform: translateX(0);
             }
         }
 
         @keyframes scaleIn {
             from {
+                opacity: 0;
                 transform: scale(0.9);
             }
             to {
+                opacity: 1;
                 transform: scale(1);
             }
         }
@@ -949,6 +1150,9 @@
             align-items: center;
             gap: 1.5rem;
             margin-bottom: 2rem;
+            opacity: 0;
+            animation: heroFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
         }
 
 
@@ -969,9 +1173,11 @@
 
         @keyframes fadeInDown {
             from {
+                opacity: 0;
                 transform: translateY(-20px);
             }
             to {
+                opacity: 1;
                 transform: translateY(0);
             }
         }
@@ -984,6 +1190,9 @@
             margin-bottom: 1.5rem;
             color: var(--text-primary);
             letter-spacing: -0.02em;
+            opacity: 0;
+            animation: heroScaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.3s;
         }
 
 
@@ -994,6 +1203,11 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
             position: relative;
+            transition: filter 0.3s ease;
+        }
+
+        .hero-main-title .year:hover {
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(233, 78, 78, 0.5));
         }
 
         .hero-main-title .year::after {
@@ -1014,6 +1228,11 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            transition: filter 0.3s ease;
+        }
+
+        .hero-main-title .year-2026:hover {
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(78, 205, 196, 0.5));
         }
 
         .hero-main-title .separator {
@@ -1228,6 +1447,13 @@
             height: auto;
             border-radius: 12px;
             border: 1px solid var(--border);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .image-card img:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
         }
 
         /* Single large image */
@@ -1242,6 +1468,13 @@
             object-fit: contain;
             border-radius: 12px;
             border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .image-single img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
         }
 
         /* Stat highlight */
@@ -1953,12 +2186,21 @@
         }
 
         .agent-box:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--primary);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(233, 78, 78, 0.2),
+                0 0 30px rgba(233, 78, 78, 0.15);
         }
 
         .agent-box.clickable {
             cursor: pointer;
+        }
+
+        .agent-box.clickable:active {
+            transform: translateY(-2px) scale(0.97);
+            transition-duration: 0.1s;
         }
 
         .agent-box.release { border-color: rgba(233, 78, 78, 0.3); }
@@ -2024,6 +2266,12 @@
             max-width: 1150px;
             margin: 1.5rem auto;
             font-size: 0.75rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .roadmap-grid:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
         }
 
         .roadmap-header {
@@ -2082,11 +2330,13 @@
             text-decoration: none;
             font-size: 0.7rem;
             line-height: 1.35;
-            transition: color 0.2s ease;
+            transition: all 0.2s ease;
         }
 
         .task-link:hover {
             color: var(--accent);
+            transform: translateX(4px);
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.4);
         }
 
         .sprint-tag {
@@ -2179,38 +2429,126 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
             z-index: 1000;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 2rem;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            perspective: 1500px;
         }
 
         .modal-overlay.active {
             display: flex;
-            opacity: 1;
+            animation: modalOverlayIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .modal-overlay.closing {
+            animation: modalOverlayOut 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+
+        @keyframes modalOverlayIn {
+            0% {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                backdrop-filter: blur(20px);
+            }
+        }
+
+        @keyframes modalOverlayOut {
+            0% {
+                opacity: 1;
+                backdrop-filter: blur(20px);
+            }
+            100% {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
         }
 
         .modal-container {
-            background: var(--surface);
-            border: 1px solid var(--border-light);
+            background: linear-gradient(145deg, var(--surface) 0%, var(--background-light) 100%);
+            border: 1px solid transparent;
             border-radius: 24px;
             max-width: 1100px;
             max-height: 85vh;
             width: 100%;
             overflow: hidden;
             position: relative;
-            transform: scale(0.9);
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(233, 78, 78, 0.1);
+            transform: translateZ(-300px) scale(0.6) rotateX(15deg);
+            opacity: 0;
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.6),
+                0 0 100px rgba(233, 78, 78, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Glowing border effect */
+        .modal-container::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .modal-overlay.active .modal-container::before {
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
         }
 
         .modal-overlay.active .modal-container {
-            transform: scale(1);
+            animation: modalContainerIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
+        }
+
+        .modal-overlay.closing .modal-container {
+            animation: modalContainerOut 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+        }
+
+        @keyframes modalContainerIn {
+            0% {
+                transform: translateZ(-300px) scale(0.6) rotateX(15deg);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            60% {
+                transform: translateZ(20px) scale(1.02) rotateX(-2deg);
+                filter: blur(0);
+            }
+            100% {
+                transform: translateZ(0) scale(1) rotateX(0deg);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes modalContainerOut {
+            0% {
+                transform: translateZ(0) scale(1) rotateX(0deg);
+                opacity: 1;
+                filter: blur(0);
+            }
+            100% {
+                transform: translateZ(-200px) scale(0.7) rotateX(10deg);
+                opacity: 0;
+                filter: blur(8px);
+            }
         }
 
         .modal-close {
@@ -2227,23 +2565,45 @@
             justify-content: center;
             cursor: pointer;
             z-index: 10;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: scale(0) rotate(-180deg);
+            animation: modalCloseIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes modalCloseIn {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-180deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
         }
 
         .modal-close:hover {
             background: var(--primary);
             border-color: var(--primary);
-            transform: rotate(90deg);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 25px var(--glow);
+        }
+
+        .modal-close:active {
+            transform: rotate(90deg) scale(0.95);
         }
 
         .modal-close svg {
             width: 20px;
             height: 20px;
             color: var(--text-secondary);
+            transition: all 0.3s ease;
         }
 
         .modal-close:hover svg {
             color: white;
+            transform: scale(1.1);
         }
 
         .modal-content {
@@ -2257,10 +2617,24 @@
             align-items: center;
             gap: 1rem;
             margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: modalContentIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.25s;
         }
 
         .modal-icon {
             font-size: 2.5rem;
+            animation: modalIconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes modalIconBounce {
+            0% { opacity: 0; transform: scale(0) rotate(-20deg); }
+            70% { transform: scale(1.2) rotate(5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
 
         .modal-title {
@@ -2274,11 +2648,30 @@
             color: var(--text-secondary);
             font-size: 1rem;
             margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: modalContentIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.35s;
         }
 
         .modal-body {
             color: var(--text-secondary);
             line-height: 1.7;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: modalContentIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.45s;
+        }
+
+        @keyframes modalContentIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .modal-body h4 {
@@ -2339,6 +2732,15 @@
             border-radius: 12px;
             padding: 1.25rem;
             text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow:
+                0 12px 24px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(233, 78, 78, 0.1);
         }
 
         .modal-feature-card .modal-feature-icon {
@@ -2402,6 +2804,11 @@
         .achievement-card.clickable:hover {
             transform: translateY(-8px) scale(1.02);
             box-shadow: 0 20px 40px rgba(78, 205, 196, 0.2), 0 0 30px rgba(78, 205, 196, 0.1);
+        }
+
+        .achievement-card.clickable:active {
+            transform: translateY(-4px) scale(0.98);
+            transition-duration: 0.1s;
         }
 
         .achievement-card.clickable::after {
@@ -2468,21 +2875,21 @@
                 <h1 class="hero-main-title">
                     <span class="year">2025</span> Recap
                     <span class="separator">&</span>
-                    <span class="year-2026">2026</span> Planning
+                    <span class="year-2026">2026</span> Q1 Planning
                 </h1>
 
             </div>
         </section>
 
         <!-- Slide 2: Q1 Question -->
-        <section class="slide" data-slide="1">
+        <section class="slide question-slide" data-slide="1">
             <div class="slide-content">
                 <h1 class="question-title">Do you remember what we did in <span class="highlight">Q1</span> last year?</h1>
             </div>
         </section>
 
         <!-- Slide 3: Q1 Reflection -->
-        <section class="slide" data-slide="2">
+        <section class="slide question-slide" data-slide="2">
             <div class="slide-content">
                 <h1 class="question-title">What <span class="highlight-green">worked well</span> and what <span class="highlight">didn't</span> in 2025?</h1>
             </div>
@@ -2529,7 +2936,7 @@
         </section>
 
         <!-- Slide 7: Q2 Question -->
-        <section class="slide" data-slide="6">
+        <section class="slide question-slide" data-slide="6">
             <div class="slide-content">
                 <h1 class="question-title">What about <span class="highlight-green">Q2</span>?</h1>
             </div>
@@ -2550,7 +2957,7 @@
                     <div class="achievement-card clickable" data-modal="early-feedback">
                         <div class="achievement-icon">💬</div>
                         <h3>Early Feedback</h3>
-                        <p>Shared before task completion</p>
+                        <p>Figma & spec reviews before dev</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="bug-reviews">
                         <div class="achievement-icon">🐛</div>
@@ -2593,7 +3000,7 @@
         </section>
 
         <!-- Slide 10: Q3 Question -->
-        <section class="slide" data-slide="9">
+        <section class="slide question-slide" data-slide="9">
             <div class="slide-content">
                 <h1 class="question-title">What happened in <span class="highlight-blue">Q3</span>?</h1>
             </div>
@@ -2634,42 +3041,18 @@
                     <div class="achievement-card clickable" data-modal="pushed-back">
                         <div class="achievement-icon">🛑</div>
                         <h3>Pushed Back</h3>
-                        <p>Thunkable DB scope concerns</p>
+                        <p>Escalated Thunkable DB concerns</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 12: Playwright Presentation -->
-        <section class="slide" data-slide="11">
-            <div class="slide-content">
-                <div class="slide-tag q3">Q3 2025</div>
-                <h1 class="slide-title">Playwright <span class="highlight-blue">Presentation</span></h1>
-
-                <div class="images-row-stacked">
-                    <img src="playwright-presentation.png" alt="Playwright Presentation" class="stacked-image">
-                    <img src="playwright-presentation-2.png" alt="Playwright Presentation 2" class="stacked-image">
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 13: Payments E2E Setup -->
-        <section class="slide" data-slide="12">
-            <div class="slide-content">
-                <div class="slide-tag q3">Q3 2025</div>
-                <h1 class="slide-title">Payments <span class="highlight-blue">E2E Setup</span></h1>
-
-                <div class="image-single">
-                    <img src="payments-setup-e2e.png" alt="Payments E2E Setup">
-                </div>
-            </div>
-        </section>
 
         <!-- Slide 14: Q3 Reality Check -->
         <section class="slide" data-slide="13">
             <div class="slide-content">
                 <div class="slide-tag q3">Q3 2025</div>
-                <h1 class="slide-title">The <span class="highlight">Reality</span></h1>
+                <h1 class="slide-title">Q3 <span class="highlight">Planned tasks</span></h1>
                 <p class="slide-subtitle">We didn't complete as many planned tasks as we hoped</p>
 
                 <div class="image-single">
@@ -2683,7 +3066,7 @@
         </section>
 
         <!-- Slide 15: Q4 Question -->
-        <section class="slide" data-slide="14">
+        <section class="slide question-slide" data-slide="14">
             <div class="slide-content">
                 <h1 class="question-title">And <span class="highlight-green-alt">Q4</span>?</h1>
             </div>
@@ -2699,7 +3082,7 @@
                     <div class="achievement-card clickable" data-modal="mock-server">
                         <div class="achievement-icon">🎭</div>
                         <h3>Mock Server</h3>
-                        <p>Setup for OpenAI mocks</p>
+                        <p>AI testing without API calls</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="amplitude-testing">
                         <div class="achievement-icon">📊</div>
@@ -2730,35 +3113,11 @@
             </div>
         </section>
 
-        <!-- Slide 17: Mock Server Setup -->
-        <section class="slide" data-slide="16">
-            <div class="slide-content">
-                <div class="slide-tag q4">Q4 2025</div>
-                <h1 class="slide-title">Mock Server & <span class="highlight-green-alt">OpenAI Mocks</span></h1>
-
-                <div class="image-single">
-                    <img src="mock-server.png" alt="Mock Server Setup">
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 18: Amplitude Automation -->
-        <section class="slide" data-slide="17">
-            <div class="slide-content">
-                <div class="slide-tag q4">Q4 2025</div>
-                <h1 class="slide-title">Amplitude <span class="highlight-green-alt">Event Testing</span></h1>
-
-                <div class="image-single">
-                    <img src="amplitude-automation.png" alt="Amplitude Automation">
-                </div>
-            </div>
-        </section>
-
         <!-- Slide 19: Q4 Reality Check -->
         <section class="slide" data-slide="18">
             <div class="slide-content">
                 <div class="slide-tag q4">Q4 2025</div>
-                <h1 class="slide-title">The <span class="highlight">Reality</span></h1>
+                <h1 class="slide-title">Tasks <span class="highlight">Completion</span></h1>
 
                 <div class="stat-comparison">
                     <div class="stat-box warning">
@@ -2797,8 +3156,22 @@
             </div>
         </section>
 
-        <!-- Slide 21: Q1 2026 Focus Areas -->
-        <section class="slide" data-slide="20">
+        <!-- Slide 21: Team Discussion -->
+        <section class="slide question-slide" data-slide="20">
+            <div class="slide-content">
+                <p class="slide-subtitle" style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Before I share the plan for this quarter...
+                </p>
+                <h1 class="slide-title">What about <span class="highlight">you</span>?</h1>
+                <p class="slide-description" style="margin-top: 2rem;">
+                    Any goals or ideas you'd like to focus on?<br>
+                    Something you want to work on or improve?
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 22: Q1 2026 Focus Areas -->
+        <section class="slide" data-slide="21">
             <div class="slide-content">
                 <div class="slide-tag planning">Q1 2026</div>
                 <h1 class="slide-title">Our <span class="highlight">Focus</span></h1>
@@ -2832,43 +3205,53 @@
             </div>
         </section>
 
-        <!-- Slide 22: Why AI Agents? -->
-        <section class="slide" data-slide="21">
+        <!-- Slide 23: Why AI Agents? -->
+        <section class="slide" data-slide="22">
             <div class="slide-content">
                 <div class="slide-tag planning">AI Agents</div>
                 <h1 class="slide-title">Why <span class="highlight">AI Agents</span>?</h1>
 
-                <div class="pain-points-grid">
+                <div class="pain-points-grid" style="grid-template-columns: repeat(3, 1fr);">
                     <div class="pain-point-card">
-                        <div class="pain-icon">😤</div>
-                        <h3>Release notes are a mess</h3>
-                        <p>PRs in random order, duplicates, missing context. Nobody wants to write them manually.</p>
+                        <div class="pain-icon">🧠</div>
+                        <h3>Learn by doing</h3>
+                        <p>AI Study Group was good, but we learn best when applying knowledge. Building agents to solve real problems.</p>
+                    </div>
+                    <div class="pain-point-card">
+                        <div class="pain-icon">📢</div>
+                        <h3>Release comms are manual</h3>
+                        <p>QA manually posts test results, issue alerts, status updates. All release messages can be automated.</p>
+                    </div>
+                    <div class="pain-point-card">
+                        <div class="pain-icon">🔍</div>
+                        <h3>Test planning insights</h3>
+                        <p>Agent reads release PR changes and suggests what needs to be tested — no more guessing.</p>
                     </div>
                     <div class="pain-point-card">
                         <div class="pain-icon">🔄</div>
                         <h3>Inconsistent code reviews</h3>
-                        <p>Best practices slip through. Naming conventions drift. Same feedback repeated on every PR.</p>
+                        <p>Best practices slip through. Naming conventions drift. Same feedback on every PR.</p>
                     </div>
                     <div class="pain-point-card">
-                        <div class="pain-icon">📝</div>
-                        <h3>Test plans take forever</h3>
-                        <p>Context scattered across GitHub, Asana, and Qase. We rebuild the same plan over and over.</p>
+                        <div class="pain-icon">🤖</div>
+                        <h3>Test writing is slow</h3>
+                        <p>Writing Playwright tests takes time. Agent helps write tests faster, consistently, following guidelines.</p>
                     </div>
                     <div class="pain-point-card">
                         <div class="pain-icon">🐢</div>
-                        <h3>Migration is slow</h3>
-                        <p>Still moving tests from Cypress to Playwright. Manual conversion is tedious and error-prone.</p>
+                        <h3>Migration is tedious</h3>
+                        <p>Still moving tests from Cypress to Playwright. Manual conversion is error-prone.</p>
                     </div>
                 </div>
 
                 <div class="solution-callout">
-                    <p>Let's automate the repetitive stuff so we can focus on what matters.</p>
+                    <p>Learn AI by building. Automate the repetitive. Focus on what matters.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 23: Agent Architecture Diagram -->
-        <section class="slide" data-slide="22">
+        <!-- Slide 24: Agent Architecture Diagram -->
+        <section class="slide" data-slide="23">
             <div class="slide-content">
                 <div class="slide-tag planning">AI Agents</div>
                 <h1 class="slide-title">The <span class="highlight">Agents</span></h1>
@@ -2907,15 +3290,15 @@
                         <div class="agent-box automation clickable" data-modal="agent-playwright-auto">
                             <div class="agent-box-icon">🤖</div>
                             <h4>Playwright Auto</h4>
-                            <p>Help writing new Playwright tests</p>
+                            <p>Faster, consistent test writing</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 24: Release Outcome Agent Detail -->
-        <section class="slide" data-slide="23">
+        <!-- Slide 25: Release Outcome Agent Detail -->
+        <section class="slide" data-slide="24">
             <div class="slide-content">
                 <div class="slide-tag planning">Release Outcome Agent</div>
                 <h1 class="slide-title">📢 <span class="highlight">Release</span> Agent</h1>
@@ -2946,92 +3329,72 @@
             </div>
         </section>
 
-        <!-- Slide 25: Playwright Code Review Agent Detail -->
-        <section class="slide" data-slide="24">
+        <!-- Slide 26: Playwright Code Review Agent Detail -->
+        <section class="slide" data-slide="25">
             <div class="slide-content">
                 <div class="slide-tag planning">Code Review Agent</div>
                 <h1 class="slide-title">🔍 <span class="highlight-blue">Code Review</span> Agent</h1>
-                <p class="slide-subtitle">Automated PR review for Playwright tests with deterministic, rule-based findings</p>
+                <p class="slide-subtitle">Automated PR review for Playwright tests based on team-defined rules</p>
 
-                <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
+                <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px;">
                     <div class="achievement-card clickable" data-modal="review-playwright-patterns">
                         <div class="achievement-icon">🎭</div>
-                        <h3>Playwright Patterns</h3>
-                        <p>Test isolation • Fixtures usage • Auto-waiting vs manual • Flake prevention</p>
+                        <h3>Playwright Best Practices</h3>
+                        <p>Test isolation • Proper selectors • Auto-waiting • Flake prevention</p>
                     </div>
-                    <div class="achievement-card clickable" data-modal="review-selector-strategy">
-                        <div class="achievement-icon">🎯</div>
-                        <h3>Selector Strategy</h3>
-                        <p>Prefer <code>getByRole</code>, <code>getByTestId</code> • Flag brittle CSS/XPath</p>
+                    <div class="achievement-card clickable" data-modal="review-naming">
+                        <div class="achievement-icon">📋</div>
+                        <h3>Team Conventions</h3>
+                        <p>Naming patterns, code style, and standards we define as a team</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="review-typescript">
                         <div class="achievement-icon">📘</div>
-                        <h3>TypeScript & ESLint</h3>
-                        <p>Typing • Async patterns • No unsafe <code>any</code> • Promise handling</p>
-                    </div>
-                    <div class="achievement-card clickable" data-modal="review-naming">
-                        <div class="achievement-icon">📁</div>
-                        <h3>Naming Conventions</h3>
-                        <p>Tests: <code>feature.spec.ts</code><br>Pages: <code>Feature.page.ts</code></p>
+                        <h3>Code Quality</h3>
+                        <p>TypeScript • ESLint rules • Async patterns • Clean code</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="review-github-action">
                         <div class="achievement-icon">⚙️</div>
-                        <h3>GitHub Action</h3>
-                        <p>Auto-triggers on <code>playwright/**</code> changes • Adds review on PR open</p>
-                    </div>
-                    <div class="achievement-card clickable" data-modal="review-deliverables">
-                        <div class="achievement-icon">📄</div>
-                        <h3>Deliverables</h3>
-                        <p><code>AGENT_RULES.md</code><br><code>CONVENTIONS.md</code></p>
+                        <h3>How It Works</h3>
+                        <p>Runs on PR open • Reviews <code>playwright/**</code> changes • Posts findings</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 26: Test Migration Agent Detail -->
-        <section class="slide" data-slide="25">
+        <!-- Slide 27: Test Migration Agent Detail -->
+        <section class="slide" data-slide="26">
             <div class="slide-content">
                 <div class="slide-tag planning">Test Migration Agent</div>
                 <h1 class="slide-title">🔄 <span class="highlight-green">Migration</span> Agent</h1>
-                <p class="slide-subtitle">Cypress → Playwright conversion with fidelity and verification</p>
+                <p class="slide-subtitle">Helps us move from Cypress to Playwright faster</p>
 
-                <div class="achievements-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 1000px;">
+                <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px;">
                     <div class="achievement-card clickable" data-modal="migration-fidelity">
-                        <div class="achievement-icon">✅</div>
-                        <h3>Fidelity First</h3>
-                        <p>Same assertions & flows • Same coverage • Predictable test name mapping</p>
+                        <div class="achievement-icon">🔄</div>
+                        <h3>Converts Tests</h3>
+                        <p>Takes Cypress tests and rewrites them in Playwright syntax</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="migration-no-cheating">
-                        <div class="achievement-icon">🚫</div>
-                        <h3>No Cheating</h3>
-                        <p>Won't remove assertions • Won't reduce scope • Won't add arbitrary waits</p>
-                    </div>
-                    <div class="achievement-card clickable" data-modal="migration-manifest">
-                        <div class="achievement-icon">📋</div>
-                        <h3>Migration Manifest</h3>
-                        <p>Cypress spec → Playwright spec • Test counts • Migrated/skipped/blocked</p>
+                        <div class="achievement-icon">✅</div>
+                        <h3>Keeps Coverage</h3>
+                        <p>Same assertions, same flows — the migrated test should test the same things</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="migration-rules">
-                        <div class="achievement-icon">🔗</div>
-                        <h3>Reuses Rules</h3>
-                        <p>Same conventions as Code Review Agent • Consistent patterns</p>
+                        <div class="achievement-icon">📋</div>
+                        <h3>Follows Our Rules</h3>
+                        <p>Uses the same conventions we define for the Code Review Agent</p>
                     </div>
                     <div class="achievement-card clickable" data-modal="migration-verification">
                         <div class="achievement-icon">🧪</div>
-                        <h3>Verification Mode</h3>
-                        <p>Execute migrated tests • Compare vs Cypress baseline • Flag behavioral drift</p>
-                    </div>
-                    <div class="achievement-card clickable" data-modal="migration-traceability">
-                        <div class="achievement-icon">📊</div>
-                        <h3>Traceability</h3>
-                        <p>Every Cypress test maps to Playwright • Full audit trail</p>
+                        <h3>Verify It Works</h3>
+                        <p>Run both versions and compare — make sure behavior matches</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Slide 27: Testing Agent Detail -->
-        <section class="slide" data-slide="26">
+        <!-- Slide 28: Testing Agent Detail -->
+        <section class="slide" data-slide="27">
             <div class="slide-content">
                 <div class="slide-tag planning">Testing Agent</div>
                 <h1 class="slide-title">📋 <span class="highlight-green">Testing</span> Agent</h1>
@@ -3066,8 +3429,40 @@
             </div>
         </section>
 
-        <!-- Slide 28: Q1 2026 Tasks -->
-        <section class="slide" data-slide="27">
+        <!-- Slide 29: Playwright Auto Agent Detail -->
+        <section class="slide" data-slide="28">
+            <div class="slide-content">
+                <div class="slide-tag planning">Playwright Auto Agent</div>
+                <h1 class="slide-title">🤖 <span class="highlight">Playwright Auto</span> Agent</h1>
+                <p class="slide-subtitle">Helps write automated tests faster and more consistently</p>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px;">
+                    <div class="achievement-card clickable" data-modal="playwright-auto-faster">
+                        <div class="achievement-icon">⚡</div>
+                        <h3>Write Tests Faster</h3>
+                        <p>Generate test scaffolding • Auto-complete patterns • Less boilerplate</p>
+                    </div>
+                    <div class="achievement-card clickable" data-modal="playwright-auto-consistent">
+                        <div class="achievement-icon">🎯</div>
+                        <h3>Consistent Output</h3>
+                        <p>Same structure across tests • Reuses page objects • Matches project style</p>
+                    </div>
+                    <div class="achievement-card clickable" data-modal="playwright-auto-guidelines">
+                        <div class="achievement-icon">📋</div>
+                        <h3>Follows Guidelines</h3>
+                        <p>Uses our team conventions • Proper selectors • TypeScript best practices</p>
+                    </div>
+                    <div class="achievement-card clickable" data-modal="playwright-auto-integration">
+                        <div class="achievement-icon">🔗</div>
+                        <h3>Works With Other Agents</h3>
+                        <p>Code Review Agent validates output • Iterates based on feedback</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 30: Q1 2026 Tasks -->
+        <section class="slide" data-slide="29">
             <div class="slide-content">
                 <div class="slide-tag planning">Q1 2026 Roadmap</div>
                 <h1 class="slide-title">What We're <span class="highlight">Building</span></h1>
@@ -3145,31 +3540,11 @@
             </div>
         </section>
 
-        <!-- Slide 10: Thank You -->
-        <section class="slide" data-slide="9">
+        <!-- Slide 31: Thank You -->
+        <section class="slide question-slide" data-slide="30">
             <div class="slide-content">
-                <div class="slide-tag">Thank You</div>
-                <h1 class="slide-title">Let's Make Q1 2026 <span class="highlight">Amazing</span></h1>
-                <p class="slide-subtitle">Together, we're building the future of QA at Thunkable</p>
-
-                <div class="stats-row" style="margin-top: 3rem;">
-                    <div class="stat-item">
-                        <div class="stat-value" style="font-size: 4rem;">🚀</div>
-                        <div class="stat-label">Innovation</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" style="font-size: 4rem;">🤝</div>
-                        <div class="stat-label">Collaboration</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-value" style="font-size: 4rem;">✨</div>
-                        <div class="stat-label">Quality</div>
-                    </div>
-                </div>
-
-                <p style="margin-top: 3rem; color: var(--text-muted); font-size: 1.1rem;">
-                    Questions? Let's discuss!
-                </p>
+                <h1 class="slide-title">That's the <span class="highlight">plan</span></h1>
+                <p class="slide-subtitle" style="margin-top: 2rem;">Any questions or thoughts?</p>
             </div>
         </section>
 
@@ -3190,7 +3565,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="slide-counter">
-            <span id="currentSlide">1</span> / <span id="totalSlides">25</span>
+            <span id="currentSlide">1</span> / <span id="totalSlides">31</span>
         </div>
     </footer>
 
@@ -3265,16 +3640,29 @@
             goTo(index) {
                 if (index < 0 || index >= this.totalSlides || index === this.currentIndex) return;
 
-                // Remove active from current slide
-                this.slides[this.currentIndex].classList.remove('active');
+                const currentSlide = this.slides[this.currentIndex];
+                const nextSlide = this.slides[index];
+                const direction = index > this.currentIndex ? 'right' : 'left';
 
-                // Update index
-                this.currentIndex = index;
+                // Remove any existing animation classes
+                currentSlide.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-left', 'slide-out-right');
+                nextSlide.classList.remove('slide-in-right', 'slide-in-left', 'slide-out-left', 'slide-out-right');
 
-                // Add active to new slide
-                this.slides[this.currentIndex].classList.add('active');
+                // Animate out current slide
+                currentSlide.classList.add(direction === 'right' ? 'slide-out-left' : 'slide-out-right');
 
-                this.updateUI();
+                // After a brief delay, switch slides
+                setTimeout(() => {
+                    currentSlide.classList.remove('active', 'slide-out-left', 'slide-out-right');
+
+                    // Update index
+                    this.currentIndex = index;
+
+                    // Add active and animate in new slide
+                    nextSlide.classList.add('active', direction === 'right' ? 'slide-in-right' : 'slide-in-left');
+
+                    this.updateUI();
+                }, 250);
             }
 
             next() {
@@ -3314,35 +3702,30 @@
                 subtitle: 'Team-led presentations on AI topics',
                 body: `
                     <h4>What Was It?</h4>
-                    <p>A weekly team initiative where members took turns presenting AI-related topics to share knowledge and explore new technologies.</p>
-                    <h4>Topics Covered</h4>
-                    <ul>
-                        <li>Introduction to Large Language Models (LLMs)</li>
-                        <li>Prompt engineering best practices</li>
-                        <li>AI tools for testing automation</li>
-                        <li>Building AI agents with LangChain</li>
-                        <li>AI-powered code review tools</li>
-                    </ul>
-                    <h4>Impact</h4>
-                    <p>This initiative laid the groundwork for our current AI agent projects and helped the team build foundational AI knowledge.</p>
+                    <p>A weekly team initiative where members took turns presenting AI-related topics to share knowledge and explore new technologies.</p>           
                 `
             },
             'early-feedback': {
                 icon: '💬',
                 title: 'Early Feedback',
-                subtitle: 'Sharing feedback before task completion',
+                subtitle: 'Shift-left QA through design and spec reviews',
                 body: `
-                    <h4>Process Improvement</h4>
-                    <p>We implemented a practice of sharing QA feedback early in the development cycle, before tasks are marked complete.</p>
+                    <h4>What We Did</h4>
+                    <p>We started reviewing designs and specs in Figma and providing early feedback to developers <strong>before</strong> they begin working on tasks.</p>
+                    <h4>The Process</h4>
+                    <ul>
+                        <li><strong>Figma Review:</strong> QA reviews design files for edge cases, accessibility, and testability</li>
+                        <li><strong>Spec Analysis:</strong> Identify ambiguities and potential issues in requirements</li>
+                        <li><strong>Early Comments:</strong> Share feedback directly in Figma or Asana before dev starts</li>
+                        <li><strong>Collaborative Refinement:</strong> Work with designers and PMs to clarify requirements</li>
+                    </ul>
                     <h4>Benefits</h4>
                     <ul>
-                        <li><strong>Faster Fixes:</strong> Issues caught while context is fresh</li>
-                        <li><strong>Better Collaboration:</strong> More dialogue between QA and devs</li>
-                        <li><strong>Reduced Rework:</strong> Less back-and-forth after "completion"</li>
-                        <li><strong>Improved Quality:</strong> Higher standard for done</li>
+                        <li><strong>Prevent Issues:</strong> Catch problems before code is written</li>
+                        <li><strong>Save Time:</strong> Avoid costly rework after implementation</li>
+                        <li><strong>Better Specs:</strong> Clearer requirements lead to better outcomes</li>
+                        <li><strong>Stronger Collaboration:</strong> QA involved earlier in the process</li>
                     </ul>
-                    <h4>How It Works</h4>
-                    <p>QA reviews PRs and shares initial feedback in the PR thread before formal testing begins, allowing developers to address issues proactively.</p>
                 `
             },
             'bug-reviews': {
@@ -3352,15 +3735,9 @@
                 body: `
                     <h4>Enhanced Bug Review Process</h4>
                     <p>We improved our bug review meetings with more comprehensive data and better organization.</p>
-                    <h4>What Changed</h4>
-                    <ul>
-                        <li><strong>Severity Distribution:</strong> Clear breakdown by priority</li>
-                        <li><strong>Age Analysis:</strong> Tracking how long bugs remain open</li>
-                        <li><strong>Area Mapping:</strong> Identifying problem hotspots</li>
-                        <li><strong>Trend Charts:</strong> Week-over-week comparisons</li>
-                    </ul>
-                    <h4>Outcome</h4>
-                    <p>More actionable meetings with clear priorities and better visibility into bug trends.</p>
+                    <div class="modal-single-image">
+                        <img src="bugs-review.png" alt="Bug Reviews Dashboard">
+                    </div>
                 `
             },
             'few-critical-bugs': {
@@ -3370,15 +3747,6 @@
                 body: `
                     <h4>Quality Achievement</h4>
                     <p>Q2 saw significantly fewer critical bugs reaching production compared to previous quarters.</p>
-                    <h4>Contributing Factors</h4>
-                    <ul>
-                        <li>Early feedback process catching issues earlier</li>
-                        <li>Improved test coverage in critical areas</li>
-                        <li>Better communication between QA and development</li>
-                        <li>More thorough code review practices</li>
-                    </ul>
-                    <h4>Key Metric</h4>
-                    <p>Critical production bugs reduced by significant margin compared to Q1, demonstrating the effectiveness of our process improvements.</p>
                 `
             },
             'positive-feedback': {
@@ -3388,33 +3756,15 @@
                 body: `
                     <h4>Team Recognition</h4>
                     <p>Received positive feedback from team leads and stakeholders on QA team performance and planning improvements.</p>
-                    <h4>Highlighted Areas</h4>
-                    <ul>
-                        <li><strong>Proactive Communication:</strong> Better status updates and blockers reporting</li>
-                        <li><strong>Planning Quality:</strong> More realistic estimates and roadmaps</li>
-                        <li><strong>Collaboration:</strong> Improved cross-team coordination</li>
-                        <li><strong>Process Documentation:</strong> Clearer testing guidelines</li>
-                    </ul>
-                    <h4>Moving Forward</h4>
-                    <p>This feedback reinforced our direction and gave confidence in our approach to QA modernization.</p>
                 `
             },
             'goals-reviewed': {
                 icon: '🎯',
                 title: 'Goals Reviewed',
-                subtitle: 'Aligned with company direction',
+                subtitle: 'Individual and team goals reassessed',
                 body: `
                     <h4>Mid-Year Goal Review</h4>
-                    <p>Conducted comprehensive review of QA goals to ensure alignment with company objectives.</p>
-                    <h4>Key Adjustments</h4>
-                    <ul>
-                        <li>Prioritized Playwright migration based on team needs</li>
-                        <li>Added AI features testing to accommodate new product direction</li>
-                        <li>Adjusted automation targets based on resource reality</li>
-                        <li>Aligned testing priorities with product roadmap</li>
-                    </ul>
-                    <h4>Result</h4>
-                    <p>Goals are now better aligned with what the company needs, with clearer priorities and more achievable targets.</p>
+                    <p>Conducted comprehensive review of QA goals and individual goals.</p>
                 `
             },
 
@@ -3441,14 +3791,13 @@
             'team-presentation': {
                 icon: '📊',
                 title: 'Team Presentation',
-                subtitle: 'Shared Playwright knowledge with the team',
+                subtitle: 'Shared knowledge with the team',
                 body: `
                     <h4>Presentation Highlights</h4>
                     <ul>
-                        <li>Covered Playwright fundamentals and best practices</li>
-                        <li>Compared Cypress vs Playwright feature-by-feature</li>
-                        <li>Demonstrated migration strategy and tooling</li>
-                        <li>Discussed timeline and phased approach</li>
+                        <li>Cypress to playwright migration</li>
+                        <li>Miles LLM presentation</li>
+                        <li>Roberto presentation</li>
                     </ul>
                     <div class="modal-images">
                         <img src="playwright-presentation.png" alt="Playwright Presentation">
@@ -3464,9 +3813,7 @@
                     <h4>What We Built</h4>
                     <ul>
                         <li>End-to-end payment flow automation</li>
-                        <li>Stripe test mode integration</li>
-                        <li>Subscription and one-time payment scenarios</li>
-                        <li>Error handling and edge case coverage</li>
+                        <li>Stripe integration</li>
                     </ul>
                     <div class="modal-single-image">
                         <img src="payments-setup-e2e.png" alt="Payments E2E Setup">
@@ -3476,16 +3823,15 @@
             'heavy-manual-qa': {
                 icon: '🧪',
                 title: 'Heavy Manual QA',
-                subtitle: 'Extensive testing of AI features, Expo, DB, and packaging',
+                subtitle: 'Extensive testing of AI features, Expo, Thunkable DB, and packaging',
                 body: `
                     <h4>Areas Covered</h4>
                     <ul>
                         <li><strong>AI Features:</strong> Project generation, omnibar, style AI</li>
                         <li><strong>Expo Updates:</strong> Major version migration testing</li>
                         <li><strong>Database:</strong> Thunkable DB functionality and edge cases</li>
-                        <li><strong>Packaging:</strong> App export and build verification</li>
-                    </ul>
-                    <p style="margin-top: 1rem; color: var(--text-muted);">This heavy manual QA load impacted our ability to complete planned automation tasks.</p>
+                        <li><strong>AI Packaging:</strong> App export and build verification</li>
+
                 `
             },
             'ai-features-testing': {
@@ -3511,18 +3857,16 @@
             'pushed-back': {
                 icon: '🛑',
                 title: 'Pushed Back',
-                subtitle: 'Thunkable DB scope concerns raised',
+                subtitle: 'Escalated concerns on Thunkable DB project',
                 body: `
-                    <h4>What Happened</h4>
-                    <p>We raised concerns about the scope and complexity of Thunkable DB features:</p>
+                    <h4>The Situation</h4>
+                    <p>Thunkable DB had been in development for a long time with significant effort invested, but lacked the fundamentals needed for a successful release:</p>
                     <ul>
-                        <li>Feature scope was larger than initially estimated</li>
-                        <li>QA coverage requirements were extensive</li>
-                        <li>Timeline pressure vs quality trade-offs</li>
-                        <li>Successfully advocated for phased release approach</li>
+                        <li><strong>Minimal specs</strong> for such a large project</li>
+                        <li><strong>No project owner</strong> making calls on scope, priorities, and release readiness</li>
+                        <li><strong>No definition of "v0"</strong> — unclear what we were actually shipping</li>
+                        <li><strong>Tasks difficult to test</strong> with constant back-and-forth</li>
                     </ul>
-                    <h4>Outcome</h4>
-                    <p>The team agreed to a more measured rollout, allowing proper QA coverage without compromising quality.</p>
                 `
             },
 
@@ -3530,17 +3874,18 @@
             'mock-server': {
                 icon: '🎭',
                 title: 'Mock Server Setup',
-                subtitle: 'OpenAI mocks for consistent AI testing',
+                subtitle: 'Infrastructure for testing AI features without API calls',
                 body: `
-                    <h4>Why Mock Server?</h4>
+                    <h4>What We Built</h4>
+                    <p>Initial PR establishing the infrastructure and approach for testing AI features by mocking requests to OpenAI, no real API calls needed.</p>
+                    <h4>Benefits</h4>
                     <ul>
-                        <li><strong>Consistency:</strong> Deterministic responses for reliable tests</li>
-                        <li><strong>Speed:</strong> No API latency, faster test execution</li>
+                        <li><strong>No API Calls:</strong> Tests don't hit OpenAI endpoints</li>
+                        <li><strong>Consistency:</strong> Deterministic responses for reliable, repeatable tests</li>
                         <li><strong>Cost:</strong> No API charges during test runs</li>
-                        <li><strong>Offline:</strong> Tests work without internet</li>
                     </ul>
                     <div class="modal-single-image">
-                        <img src="mock-server.png" alt="Mock Server Setup">
+                        <img src="mock-server.png" alt="Mock Server Setup PR">
                     </div>
                 `
             },
@@ -3572,7 +3917,6 @@
                         <li><strong>Expo 54:</strong> Major framework upgrade testing</li>
                         <li><strong>Apollo Migration:</strong> GraphQL client changes</li>
                     </ul>
-                    <p style="margin-top: 1rem; color: var(--text-muted);">These major releases required significant manual QA effort, impacting automation progress.</p>
                 `
             },
             'eng-offsite': {
@@ -3589,8 +3933,6 @@
                         <li><strong>Claude Code Activity:</strong> Hands-on exploration of AI-assisted development tools</li>
                         <li><strong>QA Presentation:</strong> Presented QA roadmap and automation strategy to the team</li>
                         <li><strong>Positive Feedback:</strong> QA team received great feedback on our work and direction</li>
-                        <li>2026 planning discussions and cross-team alignment</li>
-                        <li>Team building and collaboration sessions</li>
                     </ul>
                 `
             },
@@ -3603,12 +3945,8 @@
                     <p>Team-led presentations on AI topics, running since Q2.</p>
                     <h4>Why Discontinue?</h4>
                     <ul>
-                        <li>Time constraints with heavy workload</li>
-                        <li>Focus needed on core QA responsibilities</li>
-                        <li>AI knowledge now being applied directly in agent work</li>
+                        <li>?</li>
                     </ul>
-                    <h4>Moving Forward</h4>
-                    <p>AI learning will be embedded in our day-to-day work building QA agents.</p>
                 `
             },
             'task-completion': {
@@ -3835,47 +4173,49 @@
             'agent-playwright-auto': {
                 icon: '🤖',
                 title: 'Playwright Auto Agent',
-                subtitle: 'AI-assisted test writing for new Playwright tests',
+                subtitle: 'Write automated tests faster, consistently, following our guidelines',
                 body: `
+                    <h4>Why This Agent?</h4>
+                    <p>Writing Playwright tests manually takes time and quality varies. This agent helps you write tests <strong>faster</strong> while ensuring they're <strong>consistent</strong> and follow our <strong>guidelines</strong>.</p>
                     <div class="modal-features-grid">
                         <div class="modal-feature-card">
-                            <div class="modal-feature-icon">📝</div>
-                            <h4>Test Generation</h4>
+                            <div class="modal-feature-icon">⚡</div>
+                            <h4>Faster</h4>
                             <ul>
-                                <li>Generate tests from requirements</li>
-                                <li>Follow project conventions</li>
-                                <li>Use proper selectors</li>
-                                <li>Apply best practices</li>
+                                <li>Generate test scaffolding instantly</li>
+                                <li>Auto-complete common patterns</li>
+                                <li>Reduce boilerplate code</li>
+                                <li>Focus on test logic, not setup</li>
                             </ul>
                         </div>
                         <div class="modal-feature-card">
                             <div class="modal-feature-icon">🎯</div>
-                            <h4>Pattern Recognition</h4>
+                            <h4>Consistent</h4>
                             <ul>
-                                <li>Learn from existing tests</li>
-                                <li>Match project style</li>
-                                <li>Consistent structure</li>
-                                <li>Reuse page objects</li>
+                                <li>Same structure across all tests</li>
+                                <li>Reuses existing page objects</li>
+                                <li>Matches project style</li>
+                                <li>Predictable patterns</li>
                             </ul>
                         </div>
                         <div class="modal-feature-card">
-                            <div class="modal-feature-icon">🔧</div>
-                            <h4>Code Quality</h4>
+                            <div class="modal-feature-icon">📋</div>
+                            <h4>Follows Guidelines</h4>
                             <ul>
-                                <li>TypeScript compliance</li>
-                                <li>ESLint rules</li>
-                                <li>Proper async handling</li>
-                                <li>Clean selectors</li>
+                                <li>Adheres to AGENT_RULES.md</li>
+                                <li>Proper selector strategy</li>
+                                <li>TypeScript best practices</li>
+                                <li>ESLint compliance</li>
                             </ul>
                         </div>
                         <div class="modal-feature-card">
-                            <div class="modal-feature-icon">💡</div>
-                            <h4>Integration</h4>
+                            <div class="modal-feature-icon">🔗</div>
+                            <h4>Works With Other Agents</h4>
                             <ul>
-                                <li>Works with Code Review Agent</li>
-                                <li>Validates against rules</li>
-                                <li>Suggests improvements</li>
-                                <li>Iterative refinement</li>
+                                <li>Code Review Agent validates output</li>
+                                <li>Migration Agent for conversions</li>
+                                <li>Iterative improvements</li>
+                                <li>Learns from feedback</li>
                             </ul>
                         </div>
                     </div>
@@ -4551,11 +4891,14 @@ Here's a pasteable checklist for Asana:
             }
 
             close() {
+                // Add closing class for exit animation
+                this.overlay.classList.add('closing');
                 this.overlay.classList.remove('active');
                 setTimeout(() => {
                     this.overlay.style.display = 'none';
+                    this.overlay.classList.remove('closing');
                     document.body.style.overflow = '';
-                }, 300);
+                }, 400);
             }
         }
 
